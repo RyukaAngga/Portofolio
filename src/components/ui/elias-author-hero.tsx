@@ -1627,14 +1627,27 @@ const HeroSection = () => {
   const swayX = useMotionValue(0)
   const portraitX = useTransform([depthX, swayX], ([dx, sx]: number[]) => dx * MOTION.depth.portrait + sx)
 
-  // Scroll parallax: hero moves at 0.6x scroll speed and gradually blurs + fades out
+  // Scroll parallax: desktop keeps 0.6x + [0.15, 0.85] blur/fade; mobile delays blur/fade until near the bottom of the hero
+  const isDesktop = useMediaQuery('(min-width: 1024px)')
   const { scrollYProgress } = useScroll({
     target: scrollWrapRef,
     offset: ['start start', 'end start']
   })
-  const heroParallaxY = useTransform(scrollYProgress, [0, 1], prefersReduced ? ['0vh', '0vh'] : ['0vh', '40vh'])
-  const heroOpacity = useTransform(scrollYProgress, [0.15, 0.85], prefersReduced ? [1, 1] : [1, 0])
-  const heroBlurPx = useTransform(scrollYProgress, [0.15, 0.85], prefersReduced ? [0, 0] : [0, 14])
+  const heroParallaxY = useTransform(
+    scrollYProgress,
+    [0, 1],
+    prefersReduced ? ['0vh', '0vh'] : isDesktop ? ['0vh', '40vh'] : ['0vh', '12vh']
+  )
+  const heroOpacity = useTransform(
+    scrollYProgress,
+    isDesktop ? [0.15, 0.85] : [0.68, 0.98],
+    prefersReduced ? [1, 1] : [1, 0]
+  )
+  const heroBlurPx = useTransform(
+    scrollYProgress,
+    isDesktop ? [0.15, 0.85] : [0.68, 0.98],
+    prefersReduced ? [0, 0] : [0, 14]
+  )
   const heroFilter = useMotionTemplate`blur(${heroBlurPx}px)`
 
   // The spotlight's centre and radius, in px within the composition, handed to the CSS masks as variables

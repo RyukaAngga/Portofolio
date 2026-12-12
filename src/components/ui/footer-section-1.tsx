@@ -1,6 +1,7 @@
 "use client"
 
 import { SocialCloud } from "@/components/ui/footer-section-1-utils/social-cloud"
+import { Signature } from "@/components/ui/hexui-footer-4"
 import { motion } from "motion/react"
 import type { Variants } from "motion/react"
 
@@ -47,13 +48,14 @@ export default function Footer1() {
         variants={containerVariants}
         className="mx-auto mb-10 flex max-w-[1440px] flex-col items-center gap-8 px-4 sm:px-6 lg:px-10"
       >
-        {/* Brand Mark */}
+        {/* Signature Brand Mark */}
         <motion.a
           href="#top"
+          aria-label="Fachri Angga"
           variants={itemVariants}
-          className="text-2xl font-black tracking-[-0.04em] text-[#ff4829] uppercase"
+          className="inline-flex items-center justify-center"
         >
-          Fachri Angga
+          <Signature text="Fachri Angga" fontSize={36} color="#ff4829" inView />
         </motion.a>
 
         {/* Navigation Links */}

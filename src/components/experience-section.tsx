@@ -1,17 +1,9 @@
 import { useState } from 'react'
 import { AnimatePresence, domAnimation, LazyMotion, m, useReducedMotion } from 'motion/react'
-import {
-  AwardIcon,
-  BriefcaseIcon,
-  Building2Icon,
-  FolderGit2Icon,
-  LayersIcon,
-  PresentationIcon,
-  TrophyIcon,
-  XIcon,
-} from 'lucide-react'
+import { XIcon } from 'lucide-react'
 import GlassFolder from '@/components/ui/glass-folder-cards'
 import type { ArtPreset, FolderFile } from '@/components/ui/glass-folder-cards'
+import { ProjectCard } from '@/components/ui/project-card'
 
 type ExpCategory =
   | 'All'
@@ -26,10 +18,11 @@ interface ExperienceEntry {
   id: string
   category: Exclude<ExpCategory, 'All'>
   title: string
-  org: string
+  description: string
+  imgSrc: string
+  link: string
+  linkText: string
   year: string
-  stack: string[]
-  note: string
 }
 
 interface FolderConfig {
@@ -38,16 +31,6 @@ interface FolderConfig {
   art: ArtPreset | 'none'
   tone: 'light' | 'dark'
   seed: number
-}
-
-const CATEGORY_META: Record<ExpCategory, React.ComponentType<{ className?: string }>> = {
-  'All': LayersIcon,
-  'Projek Pribadi': FolderGit2Icon,
-  'Projek Klien': BriefcaseIcon,
-  'Praktik Kerja Lapangan': Building2Icon,
-  'Projek Lomba': TrophyIcon,
-  'Sertifikat': AwardIcon,
-  'Webinar': PresentationIcon,
 }
 
 const FOLDERS: FolderConfig[] = [
@@ -65,73 +48,89 @@ const EXPERIENCES: ExperienceEntry[] = [
     id: 'exp-1',
     category: 'Projek Klien',
     title: 'CloudPOS & Inventory Web App',
-    org: 'Retail Client',
+    description:
+      'Multi-branch point-of-sale and inventory engine built with Next.js, PostgreSQL, and Tailwind CSS for real-time stock sync.',
+    imgSrc: '/projects/project-01.svg',
+    link: '#projects',
+    linkText: 'View Project',
     year: '2024',
-    stack: ['Next.js', 'PostgreSQL', 'Tailwind CSS'],
-    note: 'Multi-branch POS, stok real-time & laporan transaksi.',
   },
   {
     id: 'exp-2',
     category: 'Projek Klien',
     title: 'Company Profile & Booking Portal',
-    org: 'Service Business Client',
+    description:
+      'Custom CMS, automated scheduling, and WhatsApp/email notifications built with Laravel, MySQL, and responsive CSS3.',
+    imgSrc: '/projects/project-05.svg',
+    link: '#projects',
+    linkText: 'View Project',
     year: '2024',
-    stack: ['Laravel', 'MySQL', 'CSS3'],
-    note: 'CMS custom, manajemen jadwal & notifikasi otomatis.',
   },
   {
     id: 'exp-3',
     category: 'Projek Pribadi',
     title: 'Pulse API Gateway & Rate Limiter',
-    org: 'Personal Build',
+    description:
+      'Distributed REST and WebSocket gateway with Redis token-bucket rate limiting and Dockerized zero-downtime deploys.',
+    imgSrc: '/projects/project-02.svg',
+    link: '#projects',
+    linkText: 'View Project',
     year: '2024',
-    stack: ['Node.js', 'Redis', 'Docker'],
-    note: 'Gateway REST/WebSocket dengan token-bucket rate limit.',
   },
   {
     id: 'exp-4',
     category: 'Projek Pribadi',
     title: 'ChatStream Realtime Workspace',
-    org: 'Personal Build',
+    description:
+      'Real-time team messaging and presence platform powered by React, TypeScript, and Supabase Realtime with Row Level Security.',
+    imgSrc: '/projects/project-06.svg',
+    link: '#projects',
+    linkText: 'View Project',
     year: '2024',
-    stack: ['React', 'Supabase', 'TypeScript'],
-    note: 'Messaging real-time dengan Supabase Realtime & RLS.',
   },
   {
     id: 'exp-5',
     category: 'Praktik Kerja Lapangan',
-    title: 'Full Stack Web Developer Intern',
-    org: 'Praktik Kerja Lapangan (PKL)',
+    title: 'Full Stack Web Developer Intern (PKL)',
+    description:
+      'Built internal CRUD modules, database migrations, and UI refinements using Laravel, MySQL, HTML5, and CSS3.',
+    imgSrc: '/projects/project-03.svg',
+    link: '#projects',
+    linkText: 'View Experience',
     year: '2023',
-    stack: ['Laravel', 'MySQL', 'HTML5', 'CSS3'],
-    note: 'Pengembangan modul CRUD internal, migrasi database & bug fixing.',
   },
   {
     id: 'exp-6',
     category: 'Projek Lomba',
     title: 'Smart Waste & Route Tracker',
-    org: 'Web Development Competition',
+    description:
+      'Competition web app for reporting and mapping waste collection points built with React, Node.js, and PostgreSQL.',
+    imgSrc: '/projects/project-08.svg',
+    link: '#projects',
+    linkText: 'Explore Build',
     year: '2023',
-    stack: ['React', 'Node.js', 'PostgreSQL'],
-    note: 'Aplikasi web pelaporan & pemetaan titik pengumpulan.',
   },
   {
     id: 'exp-7',
     category: 'Sertifikat',
     title: 'Full Stack Web Development & REST API',
-    org: 'Online Certification',
+    description:
+      'Verified competency certification covering JavaScript, Node.js REST APIs, relational MySQL design, and modern frontend.',
+    imgSrc: '/projects/project-07.svg',
+    link: '#skills',
+    linkText: 'View Credential',
     year: '2024',
-    stack: ['JavaScript', 'Node.js', 'MySQL'],
-    note: 'Sertifikasi kompetensi backend API & frontend modern.',
   },
   {
     id: 'exp-8',
     category: 'Webinar',
     title: 'Modern TypeScript, Next.js & Scalable DB',
-    org: 'Tech Community Webinar',
+    description:
+      'Active workshop participation on full stack TypeScript architecture, Next.js App Router, and Supabase query optimization.',
+    imgSrc: '/projects/project-10.svg',
+    link: '#stack',
+    linkText: 'View Topic',
     year: '2024',
-    stack: ['Next.js', 'TypeScript', 'Supabase'],
-    note: 'Workshop arsitektur full stack modern & optimasi query.',
   },
 ]
 
@@ -192,7 +191,7 @@ export function ExperienceSection() {
             })}
           </div>
 
-          {/* Revealed Experience Cards when a Folder is Clicked */}
+          {/* Warm Editorial Panel with 2-Column Spacious ProjectCard Grid */}
           <AnimatePresence initial={false}>
             {activeCat !== null && (
               <m.div
@@ -201,9 +200,9 @@ export function ExperienceSection() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={reduceMotion ? undefined : { opacity: 0, y: 10 }}
                 transition={{ duration: 0.28 }}
-                className='mt-8 border border-[#171412] bg-[#171412] p-5 text-[#f6f4f0] sm:p-8'
+                className='mt-8 border border-[#171412]/15 bg-[#efe9df] p-5 text-[#171412] sm:p-8'
               >
-                <div className='flex items-center justify-between border-b border-[#f6f4f0]/15 pb-4'>
+                <div className='flex items-center justify-between border-b border-[#171412]/15 pb-4'>
                   <span className='text-[11px] font-bold tracking-[0.18em] text-[#ff4829] uppercase'>
                     {activeCat === 'All' ? 'Semua Experience' : activeCat} ({visibleItems.length})
                   </span>
@@ -211,51 +210,24 @@ export function ExperienceSection() {
                     type='button'
                     onClick={() => setActiveCat(null)}
                     aria-label='Close folder items'
-                    className='inline-flex cursor-pointer items-center gap-1.5 border border-[#f6f4f0]/20 px-2.5 py-1 text-[11px] font-semibold tracking-[0.1em] uppercase transition-colors hover:border-[#ff4829] hover:bg-[#ff4829]'
+                    className='inline-flex cursor-pointer items-center gap-1.5 border border-[#171412]/20 bg-[#f6f4f0] px-3 py-1.5 text-[11px] font-semibold tracking-[0.1em] text-[#171412] uppercase transition-colors hover:border-[#ff4829] hover:bg-[#ff4829] hover:text-[#f6f4f0]'
                   >
                     <XIcon className='h-3.5 w-3.5' />
                     <span>Close</span>
                   </button>
                 </div>
 
-                <div className='mt-6 grid grid-cols-1 gap-4 md:grid-cols-2'>
-                  {visibleItems.map((item) => {
-                    const Icon = CATEGORY_META[item.category]
-                    return (
-                      <article
-                        key={item.id}
-                        className='flex flex-col justify-between border border-[#f6f4f0]/15 bg-[#201c19] p-5 transition-colors hover:border-[#ff4829]'
-                      >
-                        <div>
-                          <div className='flex items-center justify-between gap-2'>
-                            <span className='inline-flex items-center gap-1.5 text-[11px] font-bold tracking-[0.12em] text-[#ff4829] uppercase'>
-                              <Icon className='h-3.5 w-3.5' />
-                              <span>{item.category}</span>
-                            </span>
-                            <span className='bg-[#f6f4f0]/10 px-2 py-0.5 text-[11px] font-bold text-[#f6f4f0]/80'>
-                              {item.year}
-                            </span>
-                          </div>
-                          <h3 className='mt-2.5 text-base font-extrabold tracking-tight text-[#f6f4f0]'>
-                            {item.title}
-                          </h3>
-                          <p className='text-xs font-medium text-[#f6f4f0]/60'>{item.org}</p>
-                          <p className='mt-2.5 text-xs leading-relaxed text-[#f6f4f0]/75'>{item.note}</p>
-                        </div>
-
-                        <div className='mt-4 flex flex-wrap gap-1.5'>
-                          {item.stack.map((tech) => (
-                            <span
-                              key={tech}
-                              className='border border-[#f6f4f0]/15 bg-[#171412] px-2.5 py-1 text-[11px] font-semibold text-[#f6f4f0]/90 whitespace-nowrap'
-                            >
-                              {tech}
-                            </span>
-                          ))}
-                        </div>
-                      </article>
-                    )
-                  })}
+                <div className='mt-6 grid grid-cols-1 gap-6 md:grid-cols-2'>
+                  {visibleItems.map((item) => (
+                    <ProjectCard
+                      key={item.id}
+                      imgSrc={item.imgSrc}
+                      title={item.title}
+                      description={item.description}
+                      link={item.link}
+                      linkText={item.linkText}
+                    />
+                  ))}
                 </div>
               </m.div>
             )}
