@@ -26,7 +26,7 @@ const PORTFOLIO_DATA: EliasProps = {
     roles: ['Full Stack Developer', 'UI Engineer', 'System Architect'],
     headline: ['Building fast,', 'scalable web', 'applications.'],
     description:
-      'Fachri Angga Pratama — TypeScript, React, Laravel, and backend systems.',
+      'Fachri Angga Pratama - TypeScript, React, Laravel, and backend systems.',
   },
   portrait: {
     src: '/shelby.webp',

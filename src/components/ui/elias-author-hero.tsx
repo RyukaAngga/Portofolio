@@ -648,7 +648,7 @@ const InkCursor = () => {
 const SWEEP_EASE = [0.76, 0, 0.24, 1] as const
 
 // The light's radius at the start and end of its flood, drawn as a scale of the start circle so it runs on transforms
-const FLOOD = { fromRadius: 70, toRadius: 760 }
+const FLOOD = { fromRadius: 70, toRadius: 980 }
 
 type InkSplashProps = { onOpen: () => void }
 
@@ -752,15 +752,15 @@ const InkSplash = ({ onOpen }: InkSplashProps) => {
 
       {/* Centred in the whole screen, not under the label row, so the name sits at the true middle */}
       <div className='pointer-events-none absolute inset-0 flex items-center justify-center'>
-        {/* The view box hugs the letters (S top to O bottom) with equal margins above and below */}
-        <svg viewBox='0 23 1000 414' className='ea-splash-name font-ea-display font-black'>
+        {/* The view box hugs the letters with generous side margin so wide first names never clip */}
+        <svg viewBox='-120 23 1240 414' className='ea-splash-name font-ea-display font-black'>
           <defs>
             <clipPath id={wipeId}>
               {/* The pen: a wipe that crosses the name left to right, leaving the outlines behind it */}
               <m.rect
-                x={0}
+                x={-160}
                 y={0}
-                width={1000}
+                width={1320}
                 height={440}
                 style={{ originX: 0 }}
                 initial={{ scaleX: 0 }}
@@ -774,7 +774,7 @@ const InkSplash = ({ onOpen }: InkSplashProps) => {
                 cx={0}
                 cy={230}
                 r={FLOOD.fromRadius}
-                initial={{ x: -260, scale: 1 }}
+                initial={{ x: -320, scale: 1 }}
                 animate={tracing ? { x: 500, scale: FLOOD.toRadius / FLOOD.fromRadius } : undefined}
                 transition={{ delay: SPLASH.floodAt, duration: SPLASH.floodDuration, ease: SWEEP_EASE }}
               />
@@ -783,7 +783,7 @@ const InkSplash = ({ onOpen }: InkSplashProps) => {
 
           {/* Outlines come from the letters' silhouettes, so overlapping shapes inside a letter never show */}
           <g clipPath={`url(#${wipeId})`} filter='url(#ea-ink-outline)' textAnchor='middle'>
-            <text x={500} y={255} fontSize={300} letterSpacing='0.02em' fill='var(--color-ea-accent)'>
+            <text x={500} y={255} fontSize={255} letterSpacing='0.02em' fill='var(--color-ea-accent)'>
               {NAME.first.toUpperCase()}
             </text>
             <text x={500} y={424} fontSize={196} letterSpacing='0.02em' fill='var(--color-ea-page)'>
@@ -792,7 +792,7 @@ const InkSplash = ({ onOpen }: InkSplashProps) => {
           </g>
 
           <g clipPath={`url(#${clipId})`} textAnchor='middle'>
-            <text x={500} y={255} fontSize={300} letterSpacing='0.02em' fill='var(--color-ea-accent)'>
+            <text x={500} y={255} fontSize={255} letterSpacing='0.02em' fill='var(--color-ea-accent)'>
               {NAME.first.toUpperCase()}
             </text>
             <text x={500} y={424} fontSize={196} letterSpacing='0.02em' fill='var(--color-ea-page)'>

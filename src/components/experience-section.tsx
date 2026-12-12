@@ -53,7 +53,7 @@ const EXPERIENCES: ExperienceEntry[] = [
     title: 'Company Profile & Booking Portal',
     org: 'Service Business Client',
     year: '2024',
-    stack: ['Laravel', 'MySQL', 'Bootstrap'],
+    stack: ['Laravel', 'MySQL', 'CSS3'],
     note: 'CMS custom, manajemen jadwal & notifikasi otomatis.',
   },
   {
@@ -96,7 +96,7 @@ const EXPERIENCES: ExperienceEntry[] = [
     id: 'exp-7',
     category: 'Sertifikat',
     title: 'Full Stack Web Development & REST API',
-    org: 'Dicoding / Online Certification',
+    org: 'Online Certification',
     year: '2024',
     stack: ['JavaScript', 'Node.js', 'MySQL'],
     note: 'Sertifikasi kompetensi backend API & frontend modern.',
@@ -108,7 +108,7 @@ const EXPERIENCES: ExperienceEntry[] = [
     org: 'Tech Community Webinar',
     year: '2024',
     stack: ['Next.js', 'TypeScript', 'Supabase'],
-    note: 'Partisipasi aktif workshop arsitektur full stack modern.',
+    note: 'Workshop arsitektur full stack modern & optimasi query.',
   },
 ]
 
@@ -142,20 +142,20 @@ export function ExperienceSection() {
         id='experience'
         ref={sectionRef}
         aria-label='Experience'
-        className='relative z-10 w-full bg-[#f6f4f0] py-16 text-[#171412] sm:py-24'
+        className='relative z-10 w-full bg-[#171412] py-16 text-[#f6f4f0] sm:py-24'
       >
         <div className='mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10'>
-          <div className='flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between'>
-            <p className='text-[12px] font-bold tracking-[0.14em] text-[#171412]/75 uppercase'>
+          <div className='flex flex-col gap-4 border-b border-[#f6f4f0]/15 pb-6 sm:flex-row sm:items-center sm:justify-between'>
+            <p className='text-[12px] font-bold tracking-[0.14em] text-[#ff4829] uppercase'>
               Experience · Projects, Certificates &amp; Work
             </p>
-            <span className='text-[11px] font-semibold tracking-[0.16em] text-[#77716e] uppercase whitespace-nowrap'>
+            <span className='text-[11px] font-semibold tracking-[0.16em] text-[#f6f4f0]/60 uppercase whitespace-nowrap'>
               {visibleItems.length} Entries
             </span>
           </div>
 
           {/* Sharp Category Filter */}
-          <div className='mt-6 flex flex-wrap gap-1.5' role='tablist' aria-label='Filter experience'>
+          <div className='mt-6 flex flex-wrap gap-2' role='tablist' aria-label='Filter experience'>
             {CATEGORIES.map((cat) => {
               const selected = activeCat === cat
               return (
@@ -165,10 +165,10 @@ export function ExperienceSection() {
                   role='tab'
                   aria-selected={selected}
                   onClick={() => setActiveCat(cat)}
-                  className={`cursor-pointer border px-3.5 py-2 text-[11px] font-semibold tracking-[0.08em] uppercase transition-colors whitespace-nowrap ${
+                  className={`cursor-pointer border px-3.5 py-2 text-[11px] font-bold tracking-[0.08em] uppercase transition-colors whitespace-nowrap ${
                     selected
-                      ? 'border-[#171412] bg-[#171412] text-[#f6f4f0]'
-                      : 'border-[#171412]/20 bg-[#fbf9f5] text-[#171412] hover:border-[#171412]'
+                      ? 'border-[#ff4829] bg-[#ff4829] text-[#f6f4f0]'
+                      : 'border-[#f6f4f0]/20 bg-[#221e1b] text-[#f6f4f0]/80 hover:border-[#ff4829] hover:text-[#f6f4f0]'
                   }`}
                 >
                   {cat}
@@ -179,11 +179,12 @@ export function ExperienceSection() {
 
           <m.div
             style={{ y: parallaxY }}
-            className='mt-6 grid grid-cols-1 border-t border-l border-[#171412]/15 md:grid-cols-2'
+            className='mt-8 grid grid-cols-1 gap-4 md:grid-cols-2'
           >
             <AnimatePresence mode='popLayout'>
-              {visibleItems.map((item) => {
+              {visibleItems.map((item, idx) => {
                 const Icon = CATEGORY_META[item.category]
+                const highlight = idx === 0
                 return (
                   <m.article
                     key={item.id}
@@ -192,29 +193,59 @@ export function ExperienceSection() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={reduceMotion ? undefined : { opacity: 0, y: -6 }}
                     transition={{ duration: 0.24 }}
-                    className='flex flex-col justify-between border-r border-b border-[#171412]/15 bg-[#fbf9f5] p-5 transition-colors hover:bg-[#efe9df]/60'
+                    className={`flex flex-col justify-between border p-6 transition-colors ${
+                      highlight
+                        ? 'border-[#ff4829] bg-[#efe9df] text-[#171412]'
+                        : 'border-[#f6f4f0]/15 bg-[#201c19] text-[#f6f4f0] hover:border-[#ff4829]'
+                    }`}
                   >
                     <div>
                       <div className='flex items-center justify-between gap-2'>
-                        <span className='inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.12em] text-[#ff4829] uppercase'>
+                        <span
+                          className={`inline-flex items-center gap-1.5 text-[11px] font-bold tracking-[0.12em] uppercase ${
+                            highlight ? 'text-[#ff4829]' : 'text-[#ff4829]'
+                          }`}
+                        >
                           <Icon className='h-3.5 w-3.5' />
                           <span>{item.category}</span>
                         </span>
-                        <span className='text-xs font-semibold text-[#77716e]'>{item.year}</span>
+                        <span
+                          className={`px-2 py-0.5 text-[11px] font-bold ${
+                            highlight
+                              ? 'bg-[#171412] text-[#f6f4f0]'
+                              : 'bg-[#f6f4f0]/10 text-[#f6f4f0]/80'
+                          }`}
+                        >
+                          {item.year}
+                        </span>
                       </div>
 
-                      <h3 className='mt-2.5 text-base font-bold tracking-tight text-[#171412]'>
-                        {item.title}
-                      </h3>
-                      <p className='text-xs font-medium text-[#77716e]'>{item.org}</p>
-                      <p className='mt-2.5 text-xs leading-relaxed text-[#171412]/80'>{item.note}</p>
+                      <h3 className='mt-3 text-lg font-extrabold tracking-tight'>{item.title}</h3>
+                      <p
+                        className={`text-xs font-medium ${
+                          highlight ? 'text-[#77716e]' : 'text-[#f6f4f0]/60'
+                        }`}
+                      >
+                        {item.org}
+                      </p>
+                      <p
+                        className={`mt-3 text-xs leading-relaxed ${
+                          highlight ? 'text-[#171412]/80' : 'text-[#f6f4f0]/75'
+                        }`}
+                      >
+                        {item.note}
+                      </p>
                     </div>
 
-                    <div className='mt-4 flex flex-wrap gap-1.5'>
+                    <div className='mt-5 flex flex-wrap gap-1.5'>
                       {item.stack.map((tech) => (
                         <span
                           key={tech}
-                          className='border border-[#171412]/15 bg-[#f6f4f0] px-2 py-0.5 text-[11px] font-medium text-[#171412] whitespace-nowrap'
+                          className={`border px-2.5 py-1 text-[11px] font-semibold whitespace-nowrap ${
+                            highlight
+                              ? 'border-[#171412]/20 bg-[#f6f4f0] text-[#171412]'
+                              : 'border-[#f6f4f0]/15 bg-[#171412] text-[#f6f4f0]/90'
+                          }`}
                         >
                           {tech}
                         </span>
