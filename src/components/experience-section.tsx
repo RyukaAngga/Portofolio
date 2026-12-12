@@ -1,22 +1,26 @@
-import { useRef, useState } from 'react'
-import { AnimatePresence, domAnimation, LazyMotion, m, useReducedMotion, useScroll, useTransform } from 'motion/react'
+import { useState } from 'react'
+import { AnimatePresence, domAnimation, LazyMotion, m, useReducedMotion } from 'motion/react'
 import {
   AwardIcon,
   BriefcaseIcon,
   Building2Icon,
   FolderGit2Icon,
+  LayersIcon,
   PresentationIcon,
   TrophyIcon,
+  XIcon,
 } from 'lucide-react'
+import GlassFolder from '@/components/ui/glass-folder-cards'
+import type { ArtPreset, FolderFile } from '@/components/ui/glass-folder-cards'
 
 type ExpCategory =
   | 'All'
   | 'Projek Pribadi'
   | 'Projek Klien'
-  | 'Sertifikat'
-  | 'Projek Lomba'
-  | 'Webinar'
   | 'Praktik Kerja Lapangan'
+  | 'Projek Lomba'
+  | 'Sertifikat'
+  | 'Webinar'
 
 interface ExperienceEntry {
   id: string
@@ -28,14 +32,33 @@ interface ExperienceEntry {
   note: string
 }
 
-const CATEGORY_META: Record<Exclude<ExpCategory, 'All'>, React.ComponentType<{ className?: string }>> = {
+interface FolderConfig {
+  id: ExpCategory
+  label: string
+  art: ArtPreset | 'none'
+  tone: 'light' | 'dark'
+  seed: number
+}
+
+const CATEGORY_META: Record<ExpCategory, React.ComponentType<{ className?: string }>> = {
+  'All': LayersIcon,
   'Projek Pribadi': FolderGit2Icon,
   'Projek Klien': BriefcaseIcon,
-  'Sertifikat': AwardIcon,
-  'Projek Lomba': TrophyIcon,
-  'Webinar': PresentationIcon,
   'Praktik Kerja Lapangan': Building2Icon,
+  'Projek Lomba': TrophyIcon,
+  'Sertifikat': AwardIcon,
+  'Webinar': PresentationIcon,
 }
+
+const FOLDERS: FolderConfig[] = [
+  { id: 'All', label: 'Semua', art: 'ember', tone: 'dark', seed: 1 },
+  { id: 'Projek Pribadi', label: 'Projek Pribadi', art: 'aurora', tone: 'light', seed: 3 },
+  { id: 'Projek Klien', label: 'Projek Klien', art: 'dusk', tone: 'dark', seed: 7 },
+  { id: 'Praktik Kerja Lapangan', label: 'PKL', art: 'verdant', tone: 'dark', seed: 11 },
+  { id: 'Projek Lomba', label: 'Projek Lomba', art: 'ember', tone: 'light', seed: 15 },
+  { id: 'Sertifikat', label: 'Sertifikat', art: 'glacier', tone: 'light', seed: 19 },
+  { id: 'Webinar', label: 'Webinar', art: 'aurora', tone: 'dark', seed: 23 },
+]
 
 const EXPERIENCES: ExperienceEntry[] = [
   {
@@ -112,150 +135,131 @@ const EXPERIENCES: ExperienceEntry[] = [
   },
 ]
 
-const CATEGORIES: ExpCategory[] = [
-  'All',
-  'Projek Pribadi',
-  'Projek Klien',
-  'Praktik Kerja Lapangan',
-  'Projek Lomba',
-  'Sertifikat',
-  'Webinar',
-]
-
 export function ExperienceSection() {
-  const sectionRef = useRef<HTMLElement>(null)
   const reduceMotion = useReducedMotion()
-  const [activeCat, setActiveCat] = useState<ExpCategory>('All')
-
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start end', 'end start'],
-  })
-  const parallaxY = useTransform(scrollYProgress, [0, 1], reduceMotion ? [0, 0] : [24, -24])
+  const [activeCat, setActiveCat] = useState<ExpCategory | null>(null)
 
   const visibleItems =
-    activeCat === 'All' ? EXPERIENCES : EXPERIENCES.filter((item) => item.category === activeCat)
+    activeCat === null
+      ? []
+      : activeCat === 'All'
+        ? EXPERIENCES
+        : EXPERIENCES.filter((item) => item.category === activeCat)
+
+  const filesFor = (cat: ExpCategory): FolderFile[] => {
+    const list = cat === 'All' ? EXPERIENCES : EXPERIENCES.filter((item) => item.category === cat)
+    return list.map((item) => ({ name: item.title, meta: item.year }))
+  }
 
   return (
     <LazyMotion features={domAnimation}>
       <section
         id='experience'
-        ref={sectionRef}
         aria-label='Experience'
-        className='relative z-10 w-full bg-[#171412] py-16 text-[#f6f4f0] sm:py-24'
+        className='relative z-10 w-full border-t border-[#171412]/10 bg-[#f6f4f0] py-16 text-[#171412] sm:py-24'
       >
         <div className='mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10'>
-          <div className='flex flex-col gap-4 border-b border-[#f6f4f0]/15 pb-6 sm:flex-row sm:items-center sm:justify-between'>
-            <p className='text-[12px] font-bold tracking-[0.14em] text-[#ff4829] uppercase'>
+          <div className='flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between'>
+            <p className='text-[12px] font-bold tracking-[0.14em] text-[#171412]/75 uppercase'>
               Experience · Projects, Certificates &amp; Work
             </p>
-            <span className='text-[11px] font-semibold tracking-[0.16em] text-[#f6f4f0]/60 uppercase whitespace-nowrap'>
-              {visibleItems.length} Entries
+            <span className='text-[11px] font-semibold tracking-[0.14em] text-[#77716e] uppercase whitespace-nowrap'>
+              {activeCat ? `${visibleItems.length} Entries` : 'Click a folder'}
             </span>
           </div>
 
-          {/* Sharp Category Filter */}
-          <div className='mt-6 flex flex-wrap gap-2' role='tablist' aria-label='Filter experience'>
-            {CATEGORIES.map((cat) => {
-              const selected = activeCat === cat
+          {/* 7 Compact Glass Folders in 1 Horizontal Row */}
+          <div className='mt-8 flex items-end justify-between gap-4 overflow-x-auto pt-4 pb-4'>
+            {FOLDERS.map((folder, idx) => {
+              const isOpen = activeCat === folder.id
               return (
-                <button
-                  key={cat}
-                  type='button'
-                  role='tab'
-                  aria-selected={selected}
-                  onClick={() => setActiveCat(cat)}
-                  className={`cursor-pointer border px-3.5 py-2 text-[11px] font-bold tracking-[0.08em] uppercase transition-colors whitespace-nowrap ${
-                    selected
-                      ? 'border-[#ff4829] bg-[#ff4829] text-[#f6f4f0]'
-                      : 'border-[#f6f4f0]/20 bg-[#221e1b] text-[#f6f4f0]/80 hover:border-[#ff4829] hover:text-[#f6f4f0]'
-                  }`}
-                >
-                  {cat}
-                </button>
+                <div key={folder.id} className='flex shrink-0 flex-col items-center'>
+                  <GlassFolder
+                    label={folder.label}
+                    tone={folder.tone}
+                    art={folder.art}
+                    seed={folder.seed}
+                    width={166}
+                    action='none'
+                    labelPlacement='bottom-left'
+                    appearDelay={idx * 60}
+                    files={filesFor(folder.id)}
+                    open={isOpen}
+                    onOpenChange={(next) => setActiveCat(next ? folder.id : null)}
+                  />
+                </div>
               )
             })}
           </div>
 
-          <m.div
-            style={{ y: parallaxY }}
-            className='mt-8 grid grid-cols-1 gap-4 md:grid-cols-2'
-          >
-            <AnimatePresence mode='popLayout'>
-              {visibleItems.map((item, idx) => {
-                const Icon = CATEGORY_META[item.category]
-                const highlight = idx === 0
-                return (
-                  <m.article
-                    key={item.id}
-                    layout
-                    initial={reduceMotion ? false : { opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={reduceMotion ? undefined : { opacity: 0, y: -6 }}
-                    transition={{ duration: 0.24 }}
-                    className={`flex flex-col justify-between border p-6 transition-colors ${
-                      highlight
-                        ? 'border-[#ff4829] bg-[#efe9df] text-[#171412]'
-                        : 'border-[#f6f4f0]/15 bg-[#201c19] text-[#f6f4f0] hover:border-[#ff4829]'
-                    }`}
+          {/* Revealed Experience Cards when a Folder is Clicked */}
+          <AnimatePresence initial={false}>
+            {activeCat !== null && (
+              <m.div
+                key={activeCat}
+                initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reduceMotion ? undefined : { opacity: 0, y: 10 }}
+                transition={{ duration: 0.28 }}
+                className='mt-8 border border-[#171412] bg-[#171412] p-5 text-[#f6f4f0] sm:p-8'
+              >
+                <div className='flex items-center justify-between border-b border-[#f6f4f0]/15 pb-4'>
+                  <span className='text-[11px] font-bold tracking-[0.18em] text-[#ff4829] uppercase'>
+                    {activeCat === 'All' ? 'Semua Experience' : activeCat} ({visibleItems.length})
+                  </span>
+                  <button
+                    type='button'
+                    onClick={() => setActiveCat(null)}
+                    aria-label='Close folder items'
+                    className='inline-flex cursor-pointer items-center gap-1.5 border border-[#f6f4f0]/20 px-2.5 py-1 text-[11px] font-semibold tracking-[0.1em] uppercase transition-colors hover:border-[#ff4829] hover:bg-[#ff4829]'
                   >
-                    <div>
-                      <div className='flex items-center justify-between gap-2'>
-                        <span
-                          className={`inline-flex items-center gap-1.5 text-[11px] font-bold tracking-[0.12em] uppercase ${
-                            highlight ? 'text-[#ff4829]' : 'text-[#ff4829]'
-                          }`}
-                        >
-                          <Icon className='h-3.5 w-3.5' />
-                          <span>{item.category}</span>
-                        </span>
-                        <span
-                          className={`px-2 py-0.5 text-[11px] font-bold ${
-                            highlight
-                              ? 'bg-[#171412] text-[#f6f4f0]'
-                              : 'bg-[#f6f4f0]/10 text-[#f6f4f0]/80'
-                          }`}
-                        >
-                          {item.year}
-                        </span>
-                      </div>
+                    <XIcon className='h-3.5 w-3.5' />
+                    <span>Close</span>
+                  </button>
+                </div>
 
-                      <h3 className='mt-3 text-lg font-extrabold tracking-tight'>{item.title}</h3>
-                      <p
-                        className={`text-xs font-medium ${
-                          highlight ? 'text-[#77716e]' : 'text-[#f6f4f0]/60'
-                        }`}
+                <div className='mt-6 grid grid-cols-1 gap-4 md:grid-cols-2'>
+                  {visibleItems.map((item) => {
+                    const Icon = CATEGORY_META[item.category]
+                    return (
+                      <article
+                        key={item.id}
+                        className='flex flex-col justify-between border border-[#f6f4f0]/15 bg-[#201c19] p-5 transition-colors hover:border-[#ff4829]'
                       >
-                        {item.org}
-                      </p>
-                      <p
-                        className={`mt-3 text-xs leading-relaxed ${
-                          highlight ? 'text-[#171412]/80' : 'text-[#f6f4f0]/75'
-                        }`}
-                      >
-                        {item.note}
-                      </p>
-                    </div>
+                        <div>
+                          <div className='flex items-center justify-between gap-2'>
+                            <span className='inline-flex items-center gap-1.5 text-[11px] font-bold tracking-[0.12em] text-[#ff4829] uppercase'>
+                              <Icon className='h-3.5 w-3.5' />
+                              <span>{item.category}</span>
+                            </span>
+                            <span className='bg-[#f6f4f0]/10 px-2 py-0.5 text-[11px] font-bold text-[#f6f4f0]/80'>
+                              {item.year}
+                            </span>
+                          </div>
+                          <h3 className='mt-2.5 text-base font-extrabold tracking-tight text-[#f6f4f0]'>
+                            {item.title}
+                          </h3>
+                          <p className='text-xs font-medium text-[#f6f4f0]/60'>{item.org}</p>
+                          <p className='mt-2.5 text-xs leading-relaxed text-[#f6f4f0]/75'>{item.note}</p>
+                        </div>
 
-                    <div className='mt-5 flex flex-wrap gap-1.5'>
-                      {item.stack.map((tech) => (
-                        <span
-                          key={tech}
-                          className={`border px-2.5 py-1 text-[11px] font-semibold whitespace-nowrap ${
-                            highlight
-                              ? 'border-[#171412]/20 bg-[#f6f4f0] text-[#171412]'
-                              : 'border-[#f6f4f0]/15 bg-[#171412] text-[#f6f4f0]/90'
-                          }`}
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  </m.article>
-                )
-              })}
-            </AnimatePresence>
-          </m.div>
+                        <div className='mt-4 flex flex-wrap gap-1.5'>
+                          {item.stack.map((tech) => (
+                            <span
+                              key={tech}
+                              className='border border-[#f6f4f0]/15 bg-[#171412] px-2.5 py-1 text-[11px] font-semibold text-[#f6f4f0]/90 whitespace-nowrap'
+                            >
+                              {tech}
+                            </span>
+                          ))}
+                        </div>
+                      </article>
+                    )
+                  })}
+                </div>
+              </m.div>
+            )}
+          </AnimatePresence>
         </div>
       </section>
     </LazyMotion>

@@ -6,6 +6,7 @@ import HelixRibbonHero from '@/components/ui/helix-ribbon-hero'
 import TechStackMarquee from '@/components/tech-stack-marquee'
 import SkillsSection from '@/components/skills-section'
 import ExperienceSection from '@/components/experience-section'
+import Footer1 from '@/components/ui/footer-section-1'
 
 const PORTFOLIO_DATA: EliasProps = {
   brand: { name: 'Fachri Angga', href: '#top' },
@@ -131,11 +132,14 @@ export function App() {
 
   return (
     <>
-      <Elias {...PORTFOLIO_DATA} />
-      <HelixRibbonHero id='projects' />
-      <TechStackMarquee />
-      <SkillsSection />
-      <ExperienceSection />
+      <div className='relative z-10 bg-[#f6f4f0]'>
+        <Elias {...PORTFOLIO_DATA} />
+        <HelixRibbonHero id='projects' />
+        <TechStackMarquee />
+        <SkillsSection />
+        <ExperienceSection />
+      </div>
+      <Footer1 />
     </>
   )
 }
