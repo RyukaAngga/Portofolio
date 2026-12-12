@@ -2118,10 +2118,13 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
     display: inline-flex;
     align-items: center;
     gap: 8px;
+    max-width: 240px;
+    overflow: hidden;
+    text-overflow: ellipsis;
     color: var(--color-ea-muted);
     font-size: 11px;
     font-weight: 600;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
     white-space: nowrap;
   }
@@ -2852,7 +2855,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
     top: calc(var(--ea-top) - 0.136em);
     left: -0.039em;
     margin: 0;
-    font-size: calc(244 * var(--ea-u));
+    font-size: calc(238 * var(--ea-u));
   }
 
   .ea-name-last {
@@ -2935,9 +2938,9 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   .ea-intro {
     position: absolute;
     z-index: 3;
-    top: calc(var(--ea-last-top) + 44 * var(--ea-u));
+    top: calc(var(--ea-last-top) + 48 * var(--ea-u));
     left: 0;
-    width: calc(250 * var(--ea-u));
+    width: calc(248 * var(--ea-u));
   }
 
   /* Spacing grows down the stack: label to heading, then heading to rule and rule to description */

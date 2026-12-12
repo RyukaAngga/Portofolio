@@ -1,6 +1,8 @@
 "use client"
 
 import * as React from "react"
+import ReadingMorphCard from "@/components/ui/reading-morph-card"
+import type { ReadingScene, ReadingStat } from "@/components/ui/reading-morph-card"
 
 /**
  * HelixRibbonHero — 3D helix ribbon of project screenshots that spins past on
@@ -13,6 +15,14 @@ export type HelixProject = {
   src: string
   /** Caption under the card in the closing grid. */
   title: string
+  /** Short stack subtitle shown on the morph card. */
+  stack?: string
+  /** Project description shown when the morph card opens. */
+  synopsis?: string
+  /** Stats shown on the morph card. */
+  stats?: ReadingStat[]
+  /** Extra carousel scenes shown when the morph card opens. */
+  scenes?: ReadingScene[]
 }
 
 export interface HelixRibbonHeroProps {
@@ -39,12 +49,108 @@ export interface HelixRibbonHeroProps {
 const FONT_HREF = "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&display=swap"
 
 const DEFAULT_PROJECTS: HelixProject[] = [
-  { src: "/projects/project-01.svg", title: "CloudPOS SaaS" },
-  { src: "/projects/project-02.svg", title: "Pulse API Gateway" },
-  { src: "/projects/project-03.svg", title: "Lumen UI Kit" },
-  { src: "/projects/project-04.svg", title: "DeployFlow CI" },
-  { src: "/projects/project-05.svg", title: "FinTrack Ledger" },
-  { src: "/projects/project-06.svg", title: "ChatStream RT" },
+  {
+    src: "/projects/project-01.svg",
+    title: "CloudPOS SaaS",
+    stack: "Next.js · PostgreSQL · Prisma",
+    synopsis: "Multi-tenant point-of-sale and inventory engine handling real-time stock sync with sub-50ms API responses.",
+    stats: [
+      { value: "Next.js", label: "Frontend" },
+      { value: "<45ms", label: "API" },
+      { value: "99.9%", label: "Uptime" },
+      { value: "SaaS", label: "Type", restOnly: true },
+    ],
+    scenes: [
+      { src: "/projects/project-01.svg", alt: "CloudPOS SaaS overview" },
+      { src: "/projects/project-02.svg", alt: "CloudPOS API layer" },
+      { src: "/projects/project-08.svg", alt: "CloudPOS analytics" },
+    ],
+  },
+  {
+    src: "/projects/project-02.svg",
+    title: "Pulse API Gateway",
+    stack: "Node.js · Redis · Docker",
+    synopsis: "Distributed REST & WebSocket gateway with Redis token-bucket rate limiting and zero-downtime deploys.",
+    stats: [
+      { value: "Node.js", label: "Runtime" },
+      { value: "12k/s", label: "Req/Sec" },
+      { value: "Redis", label: "Cache" },
+      { value: "Docker", label: "Infra", restOnly: true },
+    ],
+    scenes: [
+      { src: "/projects/project-02.svg", alt: "Pulse API Gateway" },
+      { src: "/projects/project-11.svg", alt: "Queue worker" },
+      { src: "/projects/project-04.svg", alt: "CI pipeline" },
+    ],
+  },
+  {
+    src: "/projects/project-03.svg",
+    title: "Lumen UI Kit",
+    stack: "React · TypeScript · Tailwind",
+    synopsis: "Lightweight component library and motion tokens tuned to stay smooth even on 2GB RAM mobile devices.",
+    stats: [
+      { value: "React 19", label: "Core" },
+      { value: "14KB", label: "Gzipped" },
+      { value: "A11y", label: "WCAG AA" },
+      { value: "UI", label: "System", restOnly: true },
+    ],
+    scenes: [
+      { src: "/projects/project-03.svg", alt: "Lumen UI Kit" },
+      { src: "/projects/project-12.svg", alt: "Portfolio showcase" },
+      { src: "/projects/project-10.svg", alt: "Docs site" },
+    ],
+  },
+  {
+    src: "/projects/project-04.svg",
+    title: "DeployFlow CI",
+    stack: "TypeScript · GitHub Actions",
+    synopsis: "Containerized preview environments, automated database migrations, and health-checked rollbacks in one command.",
+    stats: [
+      { value: "Docker", label: "Container" },
+      { value: "42s", label: "Deploy" },
+      { value: "CI/CD", label: "Pipeline" },
+      { value: "CLI", label: "Tool", restOnly: true },
+    ],
+    scenes: [
+      { src: "/projects/project-04.svg", alt: "DeployFlow CI" },
+      { src: "/projects/project-11.svg", alt: "Worker queue" },
+      { src: "/projects/project-07.svg", alt: "Auth gateway" },
+    ],
+  },
+  {
+    src: "/projects/project-05.svg",
+    title: "FinTrack Ledger",
+    stack: "Laravel · MySQL · React",
+    synopsis: "Double-entry accounting ledger and automated invoice reconciliation built for high-volume SMEs.",
+    stats: [
+      { value: "Laravel", label: "Backend" },
+      { value: "MySQL", label: "Database" },
+      { value: "ACID", label: "Ledger" },
+      { value: "FinTech", label: "Domain", restOnly: true },
+    ],
+    scenes: [
+      { src: "/projects/project-05.svg", alt: "FinTrack Ledger" },
+      { src: "/projects/project-09.svg", alt: "Checkout flow" },
+      { src: "/projects/project-08.svg", alt: "Revenue charts" },
+    ],
+  },
+  {
+    src: "/projects/project-06.svg",
+    title: "ChatStream RT",
+    stack: "Supabase · WebSockets · Vite",
+    synopsis: "Real-time team messaging and presence platform powered by Supabase Realtime and optimistic UI updates.",
+    stats: [
+      { value: "Supabase", label: "Realtime" },
+      { value: "<20ms", label: "Sync" },
+      { value: "Vite", label: "Bundler" },
+      { value: "RT", label: "Socket", restOnly: true },
+    ],
+    scenes: [
+      { src: "/projects/project-06.svg", alt: "ChatStream RT" },
+      { src: "/projects/project-07.svg", alt: "AuthVault SSO" },
+      { src: "/projects/project-01.svg", alt: "CloudPOS" },
+    ],
+  },
   { src: "/projects/project-07.svg", title: "AuthVault SSO" },
   { src: "/projects/project-08.svg", title: "MetricPulse" },
   { src: "/projects/project-09.svg", title: "ShopCore Headless" },
@@ -112,7 +218,7 @@ const CSS = [
   ".hrh-eyebrow{position:absolute;left:var(--hrh-g);top:12px;z-index:24;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;line-height:1;opacity:.75}",
   ".hrh-grid{position:absolute;inset:0;z-index:5;pointer-events:none}",
   ".hrh-card{position:absolute;left:0;top:0;opacity:0}",
-  ".hrh-card-img{position:relative;overflow:hidden;border-radius:8px;background:#efe9df}",
+  ".hrh-card-img{position:relative;overflow:visible;border-radius:22px}",
   ".hrh-card-img img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}",
   ".hrh-cap{display:flex;justify-content:space-between;padding-top:10px;font-size:12px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;line-height:1}",
 ].join("\n")
@@ -126,7 +232,7 @@ function prefersReduced() {
 export default function HelixRibbonHero({
   id = "projects",
   height = "100svh",
-  screens = 3,
+  screens = 4,
   projects = DEFAULT_PROJECTS,
   eyebrow = "Selected Builds · Full Stack Projects",
   background = "#f6f4f0",
@@ -231,19 +337,21 @@ export default function HelixRibbonHero({
           (back ? " translateX(" + px(sw + 2) + ") rotateY(180deg)" : "")
       }
 
-      // grid
-      const cols = mobile ? 2 : 3
-      const gx = mobile ? 12 : Math.round(g * 0.9)
-      const gy = mobile ? 22 : Math.round(g * 1.2)
+      // grid — restore ReadingMorphCard's original 460:544 portrait proportion
+      const cols = mobile ? 1 : 3
+      const gx = mobile ? 16 : Math.round(g * 1.0)
+      const gy = mobile ? 24 : Math.round(g * 1.2)
       L.cols = cols
-      L.tw = (W - 2 * g - (cols - 1) * gx) / cols
-      L.th = L.tw / 1.5
-      const capRow = 22
+      L.tw = Math.min((W - 2 * g - (cols - 1) * gx) / cols, 460)
+      L.th = Math.round(L.tw * (544 / 460))
+      const capRow = 24
       const rows = Math.ceil(tiles.length / cols)
+      L.top = mobile ? 44 : g * 2.0
       L.gridH = rows * (L.th + capRow) + (rows - 1) * gy
-      L.top = mobile ? 44 : g * 2.2
+      const gridTotalW = cols * L.tw + (cols - 1) * gx
+      const startX = (W - gridTotalW) / 2
       L.slot = tiles.map((_, i) => ({
-        x: g + (i % cols) * (L.tw + gx),
+        x: startX + (i % cols) * (L.tw + gx),
         y: Math.floor(i / cols) * (L.th + capRow + gy),
       }))
       cards.forEach((c) => {
@@ -331,27 +439,23 @@ export default function HelixRibbonHero({
         }
         const k = 1 - t
         const grow = 1 + 0.4 * k
-        const w = L.tw * grow
-        const h = L.th * grow
         const row = Math.floor(i / L.cols)
         const col = i % L.cols
-        const sx = slot.x - (w - L.tw) / 2
+        const sx = slot.x
         const sy = baseY + slot.y
         let fromX = sx
         let fromY = sy
-        if (row > 0) fromY = H + h * 0.1
-        else if (col === 0) fromX = -w * 1.05
-        else if (col === L.cols - 1) fromX = W + w * 0.05
-        else fromY = -h * 1.05
+        if (row > 0) fromY = H + L.th * 0.1
+        else if (col === 0) fromX = -L.tw * 1.05
+        else if (col === L.cols - 1) fromX = W + L.tw * 0.05
+        else fromY = -L.th * 1.05
         const x = sx + (fromX - sx) * k
         const y = sy + (fromY - sy) * k
-        img.style.width = px(w)
-        img.style.height = px(h)
-        el.style.width = px(w)
         el.style.opacity = String(Math.min(1, t * 3))
+        el.style.pointerEvents = t > 0.85 ? "auto" : "none"
         img.style.filter = k > 0.01 ? "blur(" + (k * 7).toFixed(2) + "px)" : ""
         el.style.transform =
-          "translate(" + px(x) + "," + px(y) + ") perspective(" + px(L.persp) + ") rotateX(" + (k * 16).toFixed(2) + "deg)"
+          "translate(" + px(x) + "," + px(y) + ") perspective(" + px(L.persp) + ") rotateX(" + (k * 16).toFixed(2) + "deg) scale(" + grow.toFixed(4) + ")"
         cap.style.opacity = String(seg(t, 0.8, 1))
       }
     }
@@ -463,7 +567,17 @@ export default function HelixRibbonHero({
           {tiles.map((pr, i) => (
             <div key={i} className="hrh-card">
               <div className="hrh-card-img">
-                <img src={pr.src} alt={pr.title} width={720} height={480} style={{ maxWidth: "none" }} loading="lazy" draggable={false} />
+                <ReadingMorphCard
+                  title={pr.title}
+                  author={pr.stack ?? "Full Stack Build"}
+                  synopsis={pr.synopsis}
+                  stats={pr.stats}
+                  scenes={pr.scenes ?? [{ src: pr.src, alt: pr.title }]}
+                  resumeLabel="Details"
+                  width="100%"
+                  height="100%"
+                  fontHref={null}
+                />
               </div>
               <div className="hrh-cap" style={{ opacity: 0 }}>
                 <span>{pr.title}</span>

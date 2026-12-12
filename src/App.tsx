@@ -3,18 +3,21 @@ import Lenis from 'lenis'
 import Elias from '@/components/ui/elias-author-hero'
 import type { EliasProps } from '@/components/ui/elias-author-hero'
 import HelixRibbonHero from '@/components/ui/helix-ribbon-hero'
+import TechStackMarquee from '@/components/tech-stack-marquee'
+import SkillsSection from '@/components/skills-section'
+import ExperienceSection from '@/components/experience-section'
 
 const PORTFOLIO_DATA: EliasProps = {
   brand: { name: 'Fachri Angga', href: '#top' },
-  navStatus: { label: 'Available', detail: 'Open for Full Stack projects' },
+  navStatus: { label: 'Available', detail: 'Full Stack' },
   navLinks: {
     left: [
       { label: 'Home', href: '#top', active: true },
       { label: 'Projects', href: '#projects' },
     ],
     right: [
-      { label: 'Stack', href: '#projects' },
-      { label: 'About', href: '#top' },
+      { label: 'Skills', href: '#skills' },
+      { label: 'Experience', href: '#experience' },
     ],
   },
   navCta: { label: 'Contact', href: 'mailto:fachriangga@example.com' },
@@ -23,7 +26,7 @@ const PORTFOLIO_DATA: EliasProps = {
     roles: ['Full Stack Developer', 'UI Engineer', 'System Architect'],
     headline: ['Building fast,', 'scalable web', 'applications.'],
     description:
-      'Fachri Angga Pratama — crafting end-to-end TypeScript, React, and backend systems built for speed and reliability.',
+      'Fachri Angga Pratama — TypeScript, React, Laravel, and backend systems.',
   },
   portrait: {
     src: '/shelby.webp',
@@ -47,7 +50,7 @@ const PORTFOLIO_DATA: EliasProps = {
       colors: { cover: '#171412', type: '#f6f4f0', spine: '#ff4829' },
       chapter: 'Architecture',
       chapterTitle: 'Multi-tenant Core',
-      text: 'Role-based point-of-sale and inventory engine handling real-time stock sync with sub-50ms API responses.',
+      text: 'Point-of-sale and inventory engine with real-time stock sync and sub-50ms API responses.',
     },
     {
       label: 'Backend System',
@@ -58,7 +61,7 @@ const PORTFOLIO_DATA: EliasProps = {
       colors: { cover: '#233227', type: '#f6f4f0', spine: '#ff4829' },
       chapter: 'Performance',
       chapterTitle: 'Rate & Cache Layer',
-      text: 'Distributed REST & WebSocket gateway with Redis token-bucket rate limiting and zero-downtime deploys.',
+      text: 'Distributed REST & WebSocket gateway with Redis token-bucket rate limiting.',
     },
     {
       label: 'Frontend Craft',
@@ -69,7 +72,7 @@ const PORTFOLIO_DATA: EliasProps = {
       colors: { cover: '#2d263d', type: '#f6f4f0', spine: '#ff4829' },
       chapter: 'Components',
       chapterTitle: 'Accessible Primitives',
-      text: 'Lightweight component library and motion tokens tuned to stay smooth even on 2GB RAM mobile devices.',
+      text: 'Lightweight component library tuned for smooth 2GB RAM mobile performance.',
     },
     {
       label: 'DevOps & CI/CD',
@@ -80,7 +83,7 @@ const PORTFOLIO_DATA: EliasProps = {
       colors: { cover: '#1d2d38', type: '#f6f4f0', spine: '#ff4829' },
       chapter: 'Automation',
       chapterTitle: 'Zero-Config Ship',
-      text: 'Containerized preview environments, automated migrations, and health-checked rollbacks in one command.',
+      text: 'Containerized preview environments, automated migrations, and rollbacks.',
     },
   ],
   letter: {
@@ -92,9 +95,9 @@ const PORTFOLIO_DATA: EliasProps = {
     sealing: 'Deploying',
     counter: 'Note',
     messages: [
-      'Clean TypeScript contracts between frontend and backend prevent entire classes of production bugs.',
-      'Performance is a feature: keep bundles lean so every app feels instant on 2GB RAM devices.',
-      'From database schema design to pixel-accurate UI, I own the full stack from idea to deploy.',
+      'Clean TypeScript contracts between frontend and backend prevent production bugs.',
+      'Performance is a feature: lean bundles keep apps instant on 2GB RAM devices.',
+      'From database schema to pixel-accurate UI, built end-to-end.',
     ],
   },
   socialLinks: [
@@ -130,6 +133,9 @@ export function App() {
     <>
       <Elias {...PORTFOLIO_DATA} />
       <HelixRibbonHero id='projects' />
+      <TechStackMarquee />
+      <SkillsSection />
+      <ExperienceSection />
     </>
   )
 }
