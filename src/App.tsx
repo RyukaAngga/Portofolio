@@ -1,0 +1,137 @@
+import { useEffect } from 'react'
+import Lenis from 'lenis'
+import Elias from '@/components/ui/elias-author-hero'
+import type { EliasProps } from '@/components/ui/elias-author-hero'
+import HelixRibbonHero from '@/components/ui/helix-ribbon-hero'
+
+const PORTFOLIO_DATA: EliasProps = {
+  brand: { name: 'Fachri Angga', href: '#top' },
+  navStatus: { label: 'Available', detail: 'Open for Full Stack projects' },
+  navLinks: {
+    left: [
+      { label: 'Home', href: '#top', active: true },
+      { label: 'Projects', href: '#projects' },
+    ],
+    right: [
+      { label: 'Stack', href: '#projects' },
+      { label: 'About', href: '#top' },
+    ],
+  },
+  navCta: { label: 'Contact', href: 'mailto:fachriangga@example.com' },
+  name: { first: 'Fachri', last: 'Angga' },
+  intro: {
+    roles: ['Full Stack Developer', 'UI Engineer', 'System Architect'],
+    headline: ['Building fast,', 'scalable web', 'applications.'],
+    description:
+      'Fachri Angga Pratama — crafting end-to-end TypeScript, React, and backend systems built for speed and reliability.',
+  },
+  portrait: {
+    src: '/shelby.webp',
+    alt: 'Portrait of Fachri Angga Pratama',
+    width: 480,
+    height: 600,
+  },
+  bookCard: {
+    href: '#projects',
+    open: 'Open',
+    close: 'Close and show the next build',
+    folio: '01',
+  },
+  books: [
+    {
+      label: 'Featured Build',
+      title: 'CloudPOS SaaS',
+      coverLines: ['CloudPOS', 'SaaS', 'Platform'],
+      topics: ['Next.js', 'PostgreSQL'],
+      art: 'sunrise',
+      colors: { cover: '#171412', type: '#f6f4f0', spine: '#ff4829' },
+      chapter: 'Architecture',
+      chapterTitle: 'Multi-tenant Core',
+      text: 'Role-based point-of-sale and inventory engine handling real-time stock sync with sub-50ms API responses.',
+    },
+    {
+      label: 'Backend System',
+      title: 'Pulse API Gateway',
+      coverLines: ['Pulse API', 'Gateway'],
+      topics: ['Node.js', 'Redis'],
+      art: 'lamp',
+      colors: { cover: '#233227', type: '#f6f4f0', spine: '#ff4829' },
+      chapter: 'Performance',
+      chapterTitle: 'Rate & Cache Layer',
+      text: 'Distributed REST & WebSocket gateway with Redis token-bucket rate limiting and zero-downtime deploys.',
+    },
+    {
+      label: 'Frontend Craft',
+      title: 'Lumen Design System',
+      coverLines: ['Lumen', 'Design', 'System'],
+      topics: ['React', 'Tailwind'],
+      art: 'path',
+      colors: { cover: '#2d263d', type: '#f6f4f0', spine: '#ff4829' },
+      chapter: 'Components',
+      chapterTitle: 'Accessible Primitives',
+      text: 'Lightweight component library and motion tokens tuned to stay smooth even on 2GB RAM mobile devices.',
+    },
+    {
+      label: 'DevOps & CI/CD',
+      title: 'DeployFlow CLI',
+      coverLines: ['DeployFlow', 'Pipeline'],
+      topics: ['Docker', 'TypeScript'],
+      art: 'days',
+      colors: { cover: '#1d2d38', type: '#f6f4f0', spine: '#ff4829' },
+      chapter: 'Automation',
+      chapterTitle: 'Zero-Config Ship',
+      text: 'Containerized preview environments, automated migrations, and health-checked rollbacks in one command.',
+    },
+  ],
+  letter: {
+    eyebrow: 'Dev log · Fachri Angga Pratama',
+    greeting: 'Hi, I’m Fachri Angga Pratama.',
+    stamp: 'Shipped\nTo\nProd',
+    postmark: 'Build',
+    seal: 'FA',
+    sealing: 'Deploying',
+    counter: 'Note',
+    messages: [
+      'Clean TypeScript contracts between frontend and backend prevent entire classes of production bugs.',
+      'Performance is a feature: keep bundles lean so every app feels instant on 2GB RAM devices.',
+      'From database schema design to pixel-accurate UI, I own the full stack from idea to deploy.',
+    ],
+  },
+  socialLinks: [
+    { label: 'GitHub', href: 'https://github.com' },
+    { label: 'LinkedIn', href: 'https://linkedin.com' },
+    { label: 'Email', href: 'mailto:fachriangga@example.com' },
+  ],
+}
+
+export function App() {
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    const lenis = new Lenis({
+      lerp: 0.08,
+      smoothWheel: true,
+    })
+
+    let rafId = 0
+    const raf = (time: number) => {
+      lenis.raf(time)
+      rafId = requestAnimationFrame(raf)
+    }
+    rafId = requestAnimationFrame(raf)
+
+    return () => {
+      cancelAnimationFrame(rafId)
+      lenis.destroy()
+    }
+  }, [])
+
+  return (
+    <>
+      <Elias {...PORTFOLIO_DATA} />
+      <HelixRibbonHero id='projects' />
+    </>
+  )
+}
+
+export default App
