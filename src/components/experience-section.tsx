@@ -158,7 +158,7 @@ export function ExperienceSection() {
         className='relative z-10 w-full border-t border-[#171412]/10 bg-[#f6f4f0] py-16 text-[#171412] sm:py-24'
       >
         <div className='mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10'>
-          <div className='flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between'>
+          <div className='sticky top-4 z-20 flex flex-col gap-2 bg-[#f6f4f0]/90 py-1 backdrop-blur-xs sm:flex-row sm:items-center sm:justify-between'>
             <p className='text-[12px] font-bold tracking-[0.14em] text-[#171412]/75 uppercase'>
               Experience · Projects, Certificates &amp; Work
             </p>
@@ -167,21 +167,21 @@ export function ExperienceSection() {
             </span>
           </div>
 
-          {/* 7 Compact Glass Folders in 1 Horizontal Row */}
-          <div className='mt-8 flex items-end justify-between gap-4 overflow-x-auto pt-4 pb-4'>
+          {/* 7 Compact Glass Folders in 1 Horizontal Row (no scrollbars, overflow visible) */}
+          <div className='mt-6 grid grid-cols-2 justify-items-center gap-x-3 gap-y-10 overflow-visible pt-16 pb-4 sm:grid-cols-4 lg:grid-cols-7'>
             {FOLDERS.map((folder, idx) => {
               const isOpen = activeCat === folder.id
               return (
-                <div key={folder.id} className='flex shrink-0 flex-col items-center'>
+                <div key={folder.id} className='flex flex-col items-center overflow-visible'>
                   <GlassFolder
                     label={folder.label}
                     tone={folder.tone}
                     art={folder.art}
                     seed={folder.seed}
-                    width={166}
+                    width={148}
                     action='none'
                     labelPlacement='bottom-left'
-                    appearDelay={idx * 60}
+                    appearDelay={idx * 50}
                     files={filesFor(folder.id)}
                     open={isOpen}
                     onOpenChange={(next) => setActiveCat(next ? folder.id : null)}
@@ -217,7 +217,7 @@ export function ExperienceSection() {
                   </button>
                 </div>
 
-                <div className='mt-6 grid grid-cols-1 gap-6 md:grid-cols-2'>
+                <div className='mt-5 grid grid-cols-1 gap-4 md:grid-cols-2'>
                   {visibleItems.map((item) => (
                     <ProjectCard
                       key={item.id}
@@ -226,6 +226,9 @@ export function ExperienceSection() {
                       description={item.description}
                       link={item.link}
                       linkText={item.linkText}
+                      imageClassName='aspect-auto h-28 sm:h-32'
+                      contentClassName='p-4'
+                      className='rounded-xl'
                     />
                   ))}
                 </div>

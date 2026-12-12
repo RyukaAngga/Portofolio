@@ -14,7 +14,7 @@ const NAV_ITEMS = [
   { label: "Contact", href: "mailto:fachriangga@example.com" },
 ]
 
-export default function Footer1() {
+export default function Footer1({ signatureKey = 0 }: { signatureKey?: number }) {
   const containerVariants: Variants = {
     hidden: { opacity: 0 },
     visible: {
@@ -53,9 +53,16 @@ export default function Footer1() {
           href="#top"
           aria-label="Fachri Angga"
           variants={itemVariants}
-          className="inline-flex items-center justify-center"
+          className="inline-flex max-w-full items-center justify-center overflow-visible"
         >
-          <Signature text="Fachri Angga" fontSize={36} color="#ff4829" inView />
+          <Signature
+            key={signatureKey}
+            text="Fachri Angga"
+            fontSize={18}
+            color="#ff4829"
+            inView={false}
+            className="h-12 w-auto max-w-full overflow-visible"
+          />
         </motion.a>
 
         {/* Navigation Links */}

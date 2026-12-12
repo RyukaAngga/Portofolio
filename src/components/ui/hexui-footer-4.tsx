@@ -20,8 +20,8 @@ type SignatureFont = {
   charToGlyph: (char: string) => SignatureGlyph
 }
 
-const SVG_HEIGHT = 100
-const PATH_DELAY_STEP = 0.14
+const SVG_HEIGHT = 56
+const PATH_DELAY_STEP = 0.08
 const OPACITY_DELAY_OFFSET = 0.01
 const fontCache = new Map<string, SignatureFont>()
 
@@ -154,18 +154,18 @@ export interface SignatureProps {
 export function Signature({
   text = "Fachri Angga",
   color = "#ff4829",
-  fontSize = 34,
-  duration = 1.2,
+  fontSize = 18,
+  duration = 0.9,
   delay = 0,
   className,
   inView = true,
   once = true,
 }: SignatureProps) {
   const [paths, setPaths] = useState<string[]>([])
-  const [width, setWidth] = useState<number>(300)
-  const horizontalPadding = fontSize * 0.15
-  const topMargin = Math.max(5, (SVG_HEIGHT - fontSize) / 2)
-  const baseline = Math.min(SVG_HEIGHT - 8, topMargin + fontSize)
+  const [width, setWidth] = useState<number>(200)
+  const horizontalPadding = fontSize * 0.55
+  const topMargin = Math.max(4, (SVG_HEIGHT - fontSize) / 2)
+  const baseline = Math.min(SVG_HEIGHT - 8, topMargin + fontSize * 0.9)
   const maskId = `signature-reveal-${useId().replace(/:/g, "")}`
 
   useEffect(() => {

@@ -28,8 +28,8 @@ export function TechStackMarquee() {
       aria-label='Tech Stack'
       className='relative z-10 w-full border-y border-[#171412]/10 bg-[#f6f4f0] py-10 text-[#171412] sm:py-14'
     >
-      <div className='mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10'>
-        <p className='text-[12px] font-bold tracking-[0.14em] text-[#171412]/75 uppercase'>
+      <div className='sticky top-4 z-20 mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10'>
+        <p className='inline-block bg-[#f6f4f0]/90 py-1 text-[12px] font-bold tracking-[0.14em] text-[#171412]/75 uppercase backdrop-blur-xs'>
           Tech Stack · Core Technologies
         </p>
       </div>

@@ -8,10 +8,12 @@ export interface ProjectCardProps extends React.HTMLAttributes<HTMLDivElement> {
   description: string
   link: string
   linkText?: string
+  imageClassName?: string
+  contentClassName?: string
 }
 
 const ProjectCard = React.forwardRef<HTMLDivElement, ProjectCardProps>(
-  ({ className, imgSrc, title, description, link, linkText = "View Project", ...props }, ref) => {
+  ({ className, imgSrc, title, description, link, linkText = "View Project", imageClassName, contentClassName, ...props }, ref) => {
     return (
       <div
         ref={ref}
@@ -22,7 +24,7 @@ const ProjectCard = React.forwardRef<HTMLDivElement, ProjectCardProps>(
         {...props}
       >
         {/* Card Image Section */}
-        <div className="aspect-video overflow-hidden bg-[#efe9df]">
+        <div className={cn("aspect-video overflow-hidden bg-[#efe9df]", imageClassName)}>
           <img
             src={imgSrc}
             alt={title}
@@ -32,7 +34,7 @@ const ProjectCard = React.forwardRef<HTMLDivElement, ProjectCardProps>(
         </div>
 
         {/* Card Content Section */}
-        <div className="flex flex-1 flex-col p-6">
+        <div className={cn("flex flex-1 flex-col p-6", contentClassName)}>
           <h3 className="text-xl font-semibold text-[#171412] transition-colors duration-300 group-hover:text-[#ff4829]">
             {title}
           </h3>

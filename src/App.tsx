@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Lenis from 'lenis'
 import Elias from '@/components/ui/elias-author-hero'
 import type { EliasProps } from '@/components/ui/elias-author-hero'
@@ -109,6 +109,29 @@ const PORTFOLIO_DATA: EliasProps = {
 }
 
 export function App() {
+  const footerSentinelRef = useRef<HTMLDivElement>(null)
+  const [footerPlayKey, setFooterPlayKey] = useState(0)
+
+  useEffect(() => {
+    const sentinel = footerSentinelRef.current
+    if (!sentinel) return
+
+    let wasVisible = false
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !wasVisible) {
+          wasVisible = true
+          setFooterPlayKey((k) => k + 1)
+        } else if (!entry.isIntersecting) {
+          wasVisible = false
+        }
+      },
+      { threshold: 0.1 }
+    )
+    io.observe(sentinel)
+    return () => io.disconnect()
+  }, [])
+
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
@@ -138,8 +161,9 @@ export function App() {
         <TechStackMarquee />
         <SkillsSection />
         <ExperienceSection />
+        <div ref={footerSentinelRef} aria-hidden='true' className='h-px w-full' />
       </div>
-      <Footer1 />
+      <Footer1 signatureKey={footerPlayKey} />
     </>
   )
 }
