@@ -93,18 +93,31 @@ export default function Footer1({ signatureKey = 0 }: { signatureKey?: number })
         </motion.div>
       </motion.div>
 
-      {/* Diagonal Divider */}
-      <motion.div
-        className="h-10 w-full border-y border-[#f6f4f0]/10 bg-[repeating-linear-gradient(315deg,currentColor_0,currentColor_1px,transparent_0,transparent_50%)] text-[#f6f4f0]/15"
-        style={{ backgroundSize: "10px 10px" }}
-        initial={{ backgroundPositionX: "0%" }}
-        whileInView={{ backgroundPositionX: "100%" }}
-        viewport={{ once: true }}
-        transition={{
-          ease: "linear",
-          duration: 20,
-        }}
+      {/* Animated Diagonal Divider */}
+      <div
+        aria-hidden="true"
+        className="footer-stripes h-10 w-full border-y border-[#f6f4f0]/10 text-[#f6f4f0]/20"
       />
+      <style>{`
+        .footer-stripes {
+          background-image: repeating-linear-gradient(
+            315deg,
+            currentColor 0,
+            currentColor 1px,
+            transparent 0,
+            transparent 50%
+          );
+          background-size: 12px 12px;
+          animation: footer-stripes-move 1.2s linear infinite;
+        }
+        @keyframes footer-stripes-move {
+          from { background-position: 0 0; }
+          to { background-position: 17px 0; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .footer-stripes { animation: none; }
+        }
+      `}</style>
 
       {/* Copyright */}
       <motion.div

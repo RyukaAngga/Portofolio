@@ -846,7 +846,7 @@ const NavLink = ({ label, href, active = false, step }: NavLinkProps) => {
 
 const HeroNavbar = () => {
   // Hooks
-  const { BRAND, MOTION, NAV_CTA, NAV_LINKS, NAV_STATUS } = useElias()
+  const { BRAND, MOTION, NAV_CTA, NAV_LINKS } = useElias()
   const reduceMotion = useReduce()
   const started = useIntroStarted()
 
@@ -869,20 +869,6 @@ const HeroNavbar = () => {
             {BRAND.name}
           </m.span>
         </a>
-
-        <m.p
-          className='ea-nav-status'
-          initial={{ opacity: 0 }}
-          animate={started ? { opacity: 1 } : undefined}
-          transition={reveal(reduceMotion, MOTION.delays.nav + 0.5, 0.8)}
-        >
-          <span aria-hidden className='ea-nav-status-dot' />
-          {NAV_STATUS.label}
-          <span aria-hidden className='text-ea-accent'>
-            ·
-          </span>
-          <span className='text-ea-ink'>{NAV_STATUS.detail}</span>
-        </m.p>
 
         <ul className='ea-nav-left'>
           {left.map((link, index) => (
@@ -1595,7 +1581,7 @@ const SPOT_SPRING = { stiffness: 380, damping: 36, mass: 0.6 }
  */
 const HeroSection = () => {
   // Context
-  const { BOOKS, IMAGES, LETTER: letter, MOTION, NAME, REDUCED } = useElias()
+  const { BOOKS, IMAGES, LETTER: letter, MOTION, NAME, NAV_STATUS, REDUCED } = useElias()
 
   // States
   const [opened, setOpened] = useState(false)
@@ -1629,6 +1615,7 @@ const HeroSection = () => {
 
   // Scroll parallax: desktop keeps 0.6x + [0.15, 0.85] blur/fade; mobile delays blur/fade until near the bottom of the hero
   const isDesktop = useMediaQuery('(min-width: 1024px)')
+  const isStatusVisible = useMediaQuery('(min-width: 1280px)')
   const { scrollYProgress } = useScroll({
     target: scrollWrapRef,
     offset: ['start start', 'end start']
@@ -1760,6 +1747,23 @@ const HeroSection = () => {
 
   return (
     <div ref={scrollWrapRef} className='ea-scroll-wrap relative z-[5]'>
+      {isStatusVisible && NAV_STATUS.label && (
+        <m.div
+          className='pointer-events-none sticky top-7 z-30 h-0 overflow-visible'
+          style={{ opacity: heroOpacity }}
+        >
+          <div className='mx-auto w-[min(100%-80px,1440px)]'>
+            <p className='inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.16em] text-[#77716e] uppercase whitespace-nowrap'>
+              <span aria-hidden className='ea-nav-status-dot' />
+              {NAV_STATUS.label}
+              <span aria-hidden className='text-ea-accent'>
+                ·
+              </span>
+              <span className='text-ea-ink'>{NAV_STATUS.detail}</span>
+            </p>
+          </div>
+        </m.div>
+      )}
       <m.section
         ref={sectionRef}
         id='top'
