@@ -11,7 +11,6 @@ type ExpCategory =
   | 'Praktik Kerja Lapangan'
   | 'Projek Lomba'
   | 'Sertifikat'
-  | 'Webinar'
 
 interface ExperienceEntry {
   id: string
@@ -38,7 +37,6 @@ const FOLDERS: FolderConfig[] = [
   { id: 'Praktik Kerja Lapangan', label: 'PKL', art: 'verdant', tone: 'dark', seed: 11 },
   { id: 'Projek Lomba', label: 'Projek Lomba', art: 'ember', tone: 'light', seed: 15 },
   { id: 'Sertifikat', label: 'Sertifikat', art: 'glacier', tone: 'light', seed: 19 },
-  { id: 'Webinar', label: 'Webinar', art: 'aurora', tone: 'dark', seed: 23 },
 ]
 
 const EXPERIENCES: ExperienceEntry[] = [
@@ -105,15 +103,6 @@ const EXPERIENCES: ExperienceEntry[] = [
     link: '#skills',
     year: '2024',
   },
-  {
-    id: 'exp-8',
-    category: 'Webinar',
-    title: 'Modern TypeScript, Next.js & Scalable DB',
-    description: 'Workshop on full stack TypeScript architecture and Supabase query optimization.',
-    imgSrc: '/projects/project-10.svg',
-    link: '#stack',
-    year: '2024',
-  },
 ]
 
 const PREVIEW_SPRING = { stiffness: 280, damping: 28, mass: 0.5 }
@@ -166,8 +155,8 @@ export function ExperienceSection() {
             </span>
           </div>
 
-          {/* 7 Compact Glass Folders in 1 Horizontal Row (mobile: 2 cols, tablet: 4 cols, desktop: 7 cols) */}
-          <div className='mt-6 grid grid-cols-2 justify-items-center gap-x-3 gap-y-12 overflow-visible pt-14 pb-4 sm:grid-cols-4 lg:grid-cols-7'>
+          {/* 6 Compact Glass Folders in 1 Horizontal Row */}
+          <div className='mt-6 grid grid-cols-2 justify-items-center gap-x-3 gap-y-12 overflow-visible pt-14 pb-4 sm:grid-cols-3 lg:grid-cols-6'>
             {FOLDERS.map((folder, idx) => {
               const isOpen = activeCat === folder.id
               return (

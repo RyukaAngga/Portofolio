@@ -1,12 +1,13 @@
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import Lenis from 'lenis'
 import Elias from '@/components/ui/elias-author-hero'
 import type { EliasProps } from '@/components/ui/elias-author-hero'
-import HelixRibbonHero from '@/components/ui/helix-ribbon-hero'
-import TechStackMarquee from '@/components/tech-stack-marquee'
-import SkillsSection from '@/components/skills-section'
-import ExperienceSection from '@/components/experience-section'
-import Footer1 from '@/components/ui/footer-section-1'
+
+const HelixRibbonHero = lazy(() => import('@/components/ui/helix-ribbon-hero'))
+const TechStackMarquee = lazy(() => import('@/components/tech-stack-marquee'))
+const SkillsSection = lazy(() => import('@/components/skills-section'))
+const ExperienceSection = lazy(() => import('@/components/experience-section'))
+const Footer1 = lazy(() => import('@/components/ui/footer-section-1'))
 
 const PORTFOLIO_DATA: EliasProps = {
   brand: { name: 'Fachri Angga', href: '#top' },
@@ -157,13 +158,17 @@ export function App() {
     <>
       <div className='relative z-10 bg-[#f6f4f0]'>
         <Elias {...PORTFOLIO_DATA} />
-        <HelixRibbonHero id='projects' />
-        <TechStackMarquee />
-        <SkillsSection />
-        <ExperienceSection />
+        <Suspense fallback={null}>
+          <HelixRibbonHero id='projects' />
+          <TechStackMarquee />
+          <SkillsSection />
+          <ExperienceSection />
+        </Suspense>
         <div ref={footerSentinelRef} aria-hidden='true' className='h-px w-full' />
       </div>
-      <Footer1 signatureKey={footerPlayKey} />
+      <Suspense fallback={null}>
+        <Footer1 signatureKey={footerPlayKey} />
+      </Suspense>
     </>
   )
 }

@@ -485,7 +485,7 @@ export default function GlassFolder({
   const [entered, setEntered] = React.useState(!appear)
 
   const k = width / W
-  const density = Math.min(1.5, Math.max(1, typeof window === "undefined" ? 1 : window.devicePixelRatio || 1)) * k
+  const density = k
 
   React.useEffect(() => {
     if (!appear) return
@@ -501,7 +501,7 @@ export default function GlassFolder({
         io.disconnect()
         t = window.setTimeout(() => setEntered(true), appearDelay)
       },
-      { threshold: 0.25 },
+      { threshold: 0.25, rootMargin: "200px" },
     )
     io.observe(el)
     return () => {
