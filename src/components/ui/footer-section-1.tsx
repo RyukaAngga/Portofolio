@@ -8,10 +8,9 @@ import type { Variants } from "motion/react"
 const NAV_ITEMS = [
   { label: "Home", href: "#top" },
   { label: "Projects", href: "#projects" },
-  { label: "Stack", href: "#stack" },
   { label: "Skills", href: "#skills" },
   { label: "Experience", href: "#experience" },
-  { label: "Contact", href: "mailto:fachriangga@example.com" },
+  { label: "Contact", href: "mailto:afachri717@gmail.com" },
 ]
 
 export default function Footer1({ signatureKey = 0 }: { signatureKey?: number }) {

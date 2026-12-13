@@ -11,7 +11,7 @@ import type { ReadingScene, ReadingStat } from "@/components/ui/reading-morph-ca
  */
 
 export type HelixProject = {
-  /** Screenshot, about 3:2. */
+  /** Screenshot or compressed GIF, about 3:2. */
   src: string
   /** Caption under the card in the closing grid. */
   title: string
@@ -23,6 +23,8 @@ export type HelixProject = {
   stats?: ReadingStat[]
   /** Extra carousel scenes shown when the morph card opens. */
   scenes?: ReadingScene[]
+  /** Optional Live Demo or GitHub link opened by the card button. */
+  href?: string
 }
 
 export interface HelixRibbonHeroProps {
@@ -50,113 +52,110 @@ const FONT_HREF = "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500
 
 const DEFAULT_PROJECTS: HelixProject[] = [
   {
-    src: "/projects/project-01.svg",
-    title: "CloudPOS SaaS",
-    stack: "Next.js · PostgreSQL · Prisma",
-    synopsis: "Multi-tenant point-of-sale and inventory engine handling real-time stock sync with sub-50ms API responses.",
+    src: "/projects/gif/whispercart.gif",
+    title: "WhisperCart",
+    stack: "Intent AI · Express · Supabase",
+    synopsis: "Platform e-commerce berbasis Intent-Based AI (Juara 1 Se-Jawa Barat di UNIKOM) yang menyusun keranjang belanja otomatis dari kebutuhan dan anggaran pengguna.",
+    href: "https://whisper-cart.vercel.app/",
     stats: [
-      { value: "Next.js", label: "Frontend" },
-      { value: "<45ms", label: "API" },
-      { value: "99.9%", label: "Uptime" },
-      { value: "SaaS", label: "Type", restOnly: true },
+      { value: "Juara 1", label: "UNIKOM" },
+      { value: "Intent AI", label: "Engine" },
+      { value: "Supabase", label: "Database" },
+      { value: "Live", label: "Vercel", restOnly: true },
     ],
     scenes: [
-      { src: "/projects/project-01.svg", alt: "CloudPOS SaaS overview" },
-      { src: "/projects/project-02.svg", alt: "CloudPOS API layer" },
-      { src: "/projects/project-08.svg", alt: "CloudPOS analytics" },
+      { src: "/projects/gif/whispercart.gif", alt: "WhisperCart live preview" },
+      { src: "/projects/exp-whispercart.svg", alt: "WhisperCart architecture" },
     ],
   },
   {
-    src: "/projects/project-02.svg",
-    title: "Pulse API Gateway",
-    stack: "Node.js · Redis · Docker",
-    synopsis: "Distributed REST & WebSocket gateway with Redis token-bucket rate limiting and zero-downtime deploys.",
+    src: "/projects/exp-buatsisayang.webp",
+    title: "Birthday Scrapbook",
+    stack: "HTML5 · CSS3 · Vanilla JS",
+    synopsis: "Website scrapbook ulang tahun mobile-first dengan tekstur kertas berlapis, stiker animasi, piringan vinyl interaktif, kartu lirik, dan pemutar video polaroid.",
+    href: "https://hbdsayanggkuuu-arlo.vercel.app/",
     stats: [
-      { value: "Node.js", label: "Runtime" },
-      { value: "12k/s", label: "Req/Sec" },
-      { value: "Redis", label: "Cache" },
-      { value: "Docker", label: "Infra", restOnly: true },
+      { value: "Vanilla", label: "No Build" },
+      { value: "Mobile", label: "First" },
+      { value: "Audio", label: "Vinyl UI" },
+      { value: "Live", label: "Vercel", restOnly: true },
     ],
     scenes: [
-      { src: "/projects/project-02.svg", alt: "Pulse API Gateway" },
-      { src: "/projects/project-11.svg", alt: "Queue worker" },
-      { src: "/projects/project-04.svg", alt: "CI pipeline" },
+      { src: "/projects/exp-buatsisayang.webp", alt: "Birthday Scrapbook preview" },
     ],
   },
   {
-    src: "/projects/project-03.svg",
-    title: "Lumen UI Kit",
-    stack: "React · TypeScript · Tailwind",
-    synopsis: "Lightweight component library and motion tokens tuned to stay smooth even on 2GB RAM mobile devices.",
+    src: "/projects/exp-quantforge.webp",
+    title: "QuantForge",
+    stack: "TypeScript 5.7 · SQLite · Local ML",
+    synopsis: "Terminal trading multi-aset real-time & laboratorium riset kuantitatif 100% lokal dengan 482/482 automated tests dan mesin paper-trading deterministik.",
+    href: "https://github.com/RyukaAngga/quantforge",
     stats: [
-      { value: "React 19", label: "Core" },
-      { value: "14KB", label: "Gzipped" },
-      { value: "A11y", label: "WCAG AA" },
-      { value: "UI", label: "System", restOnly: true },
+      { value: "482/482", label: "Tests" },
+      { value: "Local ML", label: "Zero API" },
+      { value: "1s-1d", label: "Candles" },
+      { value: "Paper", label: "Engine", restOnly: true },
     ],
     scenes: [
-      { src: "/projects/project-03.svg", alt: "Lumen UI Kit" },
-      { src: "/projects/project-12.svg", alt: "Portfolio showcase" },
-      { src: "/projects/project-10.svg", alt: "Docs site" },
+      { src: "/projects/exp-quantforge.webp", alt: "QuantForge terminal preview" },
     ],
   },
   {
-    src: "/projects/project-04.svg",
-    title: "DeployFlow CI",
-    stack: "TypeScript · GitHub Actions",
-    synopsis: "Containerized preview environments, automated database migrations, and health-checked rollbacks in one command.",
+    src: "/projects/gif/komunitasai.gif",
+    title: "KOMUNITAS AI",
+    stack: "React · Hono · Bun · Supabase",
+    synopsis: "Portal layanan publik berbasis AI untuk LKS EKKA National Competition 2026: Asisten RAG, Cek Fakta Web Grounding, Mermaid Flowchart, dan pengaduan spasial.",
+    href: "https://komunitasai.web.id",
     stats: [
-      { value: "Docker", label: "Container" },
-      { value: "42s", label: "Deploy" },
-      { value: "CI/CD", label: "Pipeline" },
-      { value: "CLI", label: "Tool", restOnly: true },
+      { value: "LKS 2026", label: "National" },
+      { value: "RAG AI", label: "Grounding" },
+      { value: "Bun+Hono", label: "Backend" },
+      { value: "Leaflet", label: "Spatial", restOnly: true },
     ],
     scenes: [
-      { src: "/projects/project-04.svg", alt: "DeployFlow CI" },
-      { src: "/projects/project-11.svg", alt: "Worker queue" },
-      { src: "/projects/project-07.svg", alt: "Auth gateway" },
+      { src: "/projects/gif/komunitasai.gif", alt: "KOMUNITAS AI live preview" },
+      { src: "/projects/exp-komunitasai.svg", alt: "KOMUNITAS AI overview" },
     ],
   },
   {
-    src: "/projects/project-05.svg",
-    title: "FinTrack Ledger",
-    stack: "Laravel · MySQL · React",
-    synopsis: "Double-entry accounting ledger and automated invoice reconciliation built for high-volume SMEs.",
+    src: "/projects/gif/teralio.gif",
+    title: "TERALIO",
+    stack: "React 19 · OpenAI Voice · PostGIS",
+    synopsis: "Smart kos finder berbasis OpenAI Full-Duplex WebRTC Voice, Agentic MCP Tools, dan Google Maps interaktif (Juara 5 Hackathon di UTB).",
+    href: "https://teralio-project.vercel.app/",
     stats: [
-      { value: "Laravel", label: "Backend" },
-      { value: "MySQL", label: "Database" },
-      { value: "ACID", label: "Ledger" },
-      { value: "FinTech", label: "Domain", restOnly: true },
+      { value: "Juara 5", label: "UTB" },
+      { value: "WebRTC", label: "Voice AI" },
+      { value: "104/104", label: "Tests" },
+      { value: "PostGIS", label: "Maps", restOnly: true },
     ],
     scenes: [
-      { src: "/projects/project-05.svg", alt: "FinTrack Ledger" },
-      { src: "/projects/project-09.svg", alt: "Checkout flow" },
-      { src: "/projects/project-08.svg", alt: "Revenue charts" },
+      { src: "/projects/gif/teralio.gif", alt: "TERALIO live preview" },
+      { src: "/projects/exp-teralio.webp", alt: "TERALIO dashboard showcase" },
     ],
   },
   {
-    src: "/projects/project-06.svg",
-    title: "ChatStream RT",
-    stack: "Supabase · WebSockets · Vite",
-    synopsis: "Real-time team messaging and presence platform powered by Supabase Realtime and optimistic UI updates.",
+    src: "/projects/exp-handtracking.webp",
+    title: "Hand Tracking Trend",
+    stack: "MediaPipe · Canvas 2D · OpenCV",
+    synopsis: "Aplikasi web & desktop hand tracking real-time yang membentuk 3 poligon filter visual dinamis (Gaussian Blur, Canny Edge, Sepia) di antara ujung jari.",
+    href: "https://handtrackingtrend.netlify.app/",
     stats: [
-      { value: "Supabase", label: "Realtime" },
-      { value: "<20ms", label: "Sync" },
-      { value: "Vite", label: "Bundler" },
-      { value: "RT", label: "Socket", restOnly: true },
+      { value: "MediaPipe", label: "Hands" },
+      { value: "3 Filter", label: "Polygons" },
+      { value: "0.5px", label: "Minimal" },
+      { value: "Live", label: "Netlify", restOnly: true },
     ],
     scenes: [
-      { src: "/projects/project-06.svg", alt: "ChatStream RT" },
-      { src: "/projects/project-07.svg", alt: "AuthVault SSO" },
-      { src: "/projects/project-01.svg", alt: "CloudPOS" },
+      { src: "/projects/exp-handtracking.webp", alt: "Hand Tracking Trend preview" },
     ],
   },
-  { src: "/projects/project-07.svg", title: "AuthVault SSO" },
-  { src: "/projects/project-08.svg", title: "MetricPulse" },
-  { src: "/projects/project-09.svg", title: "ShopCore Headless" },
-  { src: "/projects/project-10.svg", title: "DocuSync CMS" },
-  { src: "/projects/project-11.svg", title: "QueueMaster" },
-  { src: "/projects/project-12.svg", title: "Portfolio V2" },
+  { src: "/projects/exp-bufly.svg", title: "BUFLY Perpustakaan" },
+  { src: "/projects/exp-avenoir.svg", title: "Avenoir Kitchen" },
+  { src: "/projects/exp-ehs.webp", title: "Emergency Hotline" },
+  { src: "/projects/exp-items-inventory.svg", title: "Inventory Management" },
+  { src: "/projects/exp-sarpras-dea.svg", title: "Sarpras Purple Portal" },
+  { src: "/projects/exp-perpus-siti.svg", title: "Perpus Purple Portal" },
 ]
 
 // #region motion
@@ -220,7 +219,8 @@ const CSS = [
   ".hrh-card{position:absolute;left:0;top:0;opacity:0}",
   ".hrh-card-img{position:relative;overflow:visible;border-radius:22px}",
   ".hrh-card-img img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}",
-  ".hrh-cap{display:flex;justify-content:space-between;padding-top:10px;font-size:12px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;line-height:1}",
+  ".hrh-cap{display:flex;justify-content:space-between;gap:8px;padding-top:10px;font-size:12px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;line-height:1}",
+  "@media (max-width:719px){.hrh-cap{padding-top:7px;font-size:10px;gap:6px}.hrh-cap span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}",
 ].join("\n")
 
 const px = (v: number) => v.toFixed(2) + "px"
@@ -337,10 +337,10 @@ export default function HelixRibbonHero({
           (back ? " translateX(" + px(sw + 2) + ") rotateY(180deg)" : "")
       }
 
-      // grid — restore ReadingMorphCard's original 460:544 portrait proportion
-      const cols = mobile ? 1 : 3
-      const gx = mobile ? 16 : Math.round(g * 1.0)
-      const gy = mobile ? 24 : Math.round(g * 1.2)
+      // grid — restore ReadingMorphCard's original 460:544 portrait proportion (2 columns on mobile, 3 on desktop)
+      const cols = mobile ? 2 : 3
+      const gx = mobile ? 12 : Math.round(g * 1.0)
+      const gy = mobile ? 16 : Math.round(g * 1.2)
       L.cols = cols
       L.tw = Math.min((W - 2 * g - (cols - 1) * gx) / cols, 460)
       L.th = Math.round(L.tw * (544 / 460))
@@ -573,7 +573,8 @@ export default function HelixRibbonHero({
                   synopsis={pr.synopsis}
                   stats={pr.stats}
                   scenes={pr.scenes ?? [{ src: pr.src, alt: pr.title }]}
-                  resumeLabel="Details"
+                  resumeLabel="Open"
+                  onResume={pr.href ? () => window.open(pr.href, "_blank", "noopener,noreferrer") : undefined}
                   width="100%"
                   height="100%"
                   fontHref={null}

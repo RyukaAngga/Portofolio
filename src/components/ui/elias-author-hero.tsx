@@ -658,7 +658,7 @@ type InkSplashProps = { onOpen: () => void }
  */
 const InkSplash = ({ onOpen }: InkSplashProps) => {
   // Context
-  const { INTRO, NAME, SPLASH } = useElias()
+  const { NAME, SPLASH } = useElias()
 
   // States
   const [tracing, setTracing] = useState(false)
@@ -734,23 +734,7 @@ const InkSplash = ({ onOpen }: InkSplashProps) => {
       style={{ maskImage, WebkitMaskImage: maskImage }}
       onPointerDown={open}
     >
-      <div className='ea-wrap flex h-19 shrink-0 items-center'>
-        <m.p
-          className='text-ea-page/70 flex gap-[0.6em] text-[11px] font-medium tracking-[0.2em] uppercase'
-          initial={{ opacity: 0 }}
-          animate={tracing ? { opacity: 1 } : undefined}
-          transition={{ delay: 0.2, duration: 0.8 }}
-        >
-          {INTRO.roles.map((role, index) => (
-            <Fragment key={role}>
-              {index > 0 && <span className='text-ea-accent'>/</span>}
-              <span>{role}</span>
-            </Fragment>
-          ))}
-        </m.p>
-      </div>
-
-      {/* Centred in the whole screen, not under the label row, so the name sits at the true middle */}
+      {/* Centred in the whole screen so the name sits at the true middle */}
       <div className='pointer-events-none absolute inset-0 flex items-center justify-center'>
         {/* The view box hugs the letters with generous side margin so wide first names never clip */}
         <svg viewBox='-120 23 1240 414' className='ea-splash-name font-ea-display font-black'>

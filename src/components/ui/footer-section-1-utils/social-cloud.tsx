@@ -5,7 +5,7 @@ export function SocialCloud({ className }: { className?: string }) {
   return (
     <div className={cn('flex items-center gap-3', className)}>
       <a
-        href='https://github.com'
+        href='https://github.com/RyukaAngga'
         target='_blank'
         rel='noreferrer'
         aria-label='GitHub'
@@ -27,7 +27,7 @@ export function SocialCloud({ className }: { className?: string }) {
         </svg>
       </a>
       <a
-        href='mailto:fachriangga@example.com'
+        href='mailto:afachri717@gmail.com'
         aria-label='Email'
         className='grid h-10 w-10 place-items-center border border-[#f6f4f0]/20 text-[#f6f4f0]/80 transition-colors hover:border-[#ff4829] hover:bg-[#ff4829] hover:text-[#f6f4f0]'
       >

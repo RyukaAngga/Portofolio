@@ -22,7 +22,7 @@ const PORTFOLIO_DATA: EliasProps = {
       { label: 'Experience', href: '#experience' },
     ],
   },
-  navCta: { label: 'Contact', href: 'mailto:fachriangga@example.com' },
+  navCta: { label: 'Contact', href: 'mailto:afachri717@gmail.com' },
   name: { first: 'Fachri', last: 'Angga' },
   intro: {
     roles: ['Full Stack Developer', 'UI Engineer', 'System Architect'],
@@ -103,9 +103,9 @@ const PORTFOLIO_DATA: EliasProps = {
     ],
   },
   socialLinks: [
-    { label: 'GitHub', href: 'https://github.com' },
+    { label: 'GitHub', href: 'https://github.com/RyukaAngga' },
     { label: 'LinkedIn', href: 'https://linkedin.com' },
-    { label: 'Email', href: 'mailto:fachriangga@example.com' },
+    { label: 'Email', href: 'mailto:afachri717@gmail.com' },
   ],
 }
 

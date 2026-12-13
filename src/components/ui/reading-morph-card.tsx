@@ -94,6 +94,7 @@ type Box = { x: number; y: number; w: number; h: number }
 type Geo = {
   frame: [Box, Box]
   title: [Box, Box]
+  titleSize: [number, number]
   author: [Box, Box]
   btn: [Box, Box]
   stats: [Box, Box][]
@@ -126,6 +127,7 @@ const css =
   ".rmc-ghost-b .rmc-gstats{display:flex;gap:17px}" +
   ".rmc-ghost-b .rmc-gbtn{margin-left:auto}" +
   ".rmc-t{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:400;letter-spacing:-.02em;line-height:1.18}" +
+  ".rmc-ghost-a .rmc-t{font-size:25px}.rmc-ghost-b .rmc-t{font-size:29px}" +
   ".rmc-a{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;line-height:1.3;margin-top:3px}" +
   ".rmc-ghost-b .rmc-a{margin-top:4px}" +
   ".rmc-syn{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-size:13px;line-height:1.5;margin:14px 0 0;color:#76767b;font-weight:400}" +
@@ -160,7 +162,8 @@ const css =
   ".rmc-btn:focus-visible,.rmc-arrow:focus-visible,.rmc-dot:focus-visible{outline:2px solid #ff4829;outline-offset:2px}" +
   ".rmc-btnshadow{position:absolute;left:0;top:0;border-radius:999px;pointer-events:none;box-shadow:0 10px 22px -8px rgba(0,0,0,.35);z-index:2}" +
   "@container (max-width:340px){.rmc-ghost-a .rmc-gstats{grid-template-columns:repeat(4,auto);justify-content:space-between}.rmc-ghost-a .rmc-gstat{padding:0 0 0 8px}}" +
-  "@container (max-width:340px){.rmc-ghost-b .rmc-gbtn{flex:1 1 100%;margin-left:0}}"
+  "@container (max-width:340px){.rmc-ghost-b .rmc-gbtn{flex:1 1 100%;margin-left:0}}" +
+  "@container (max-width:240px){.rmc-ghost-a{padding:12px 12px 12px}.rmc-ghost-a .rmc-head{gap:6px}.rmc-ghost-a .rmc-t{font-size:14px}.rmc-ghost-b .rmc-t{font-size:15px}.rmc-a{font-size:10px}.rmc-syn{font-size:10px;line-height:1.35;margin-top:6px;-webkit-line-clamp:2}.rmc-ghost-a .rmc-gbtn,.rmc-ghost-b .rmc-gbtn{height:24px;padding:0 9px;font-size:10px}.rmc-ghost-a .rmc-gstats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:6px}.rmc-ghost-a .rmc-gstat{padding:0 4px 0 6px}.rmc-ghost-b .rmc-body{padding:10px 8px 6px}.rmc-ghost-b .rmc-foot{gap:6px 8px;margin-top:8px}.rmc-ghost-b .rmc-gstats{gap:10px}.rmc-sv{font-size:11px}.rmc-sl{font-size:9px;margin-top:1px}.rmc-btn{font-size:10px}}"
 
 type Live = {
   frame: HTMLDivElement | null
@@ -262,7 +265,7 @@ export default function ReadingMorphCard({
     if (L.title) {
       place(L.title, t)
       L.title.style.width = t.w + 1 + "px"
-      L.title.style.fontSize = lerp(25, 29, mt) + "px"
+      L.title.style.fontSize = lerp(g.titleSize[0], g.titleSize[1], mt) + "px"
       ink(L.title, t, fb)
     }
     const a = at(g.author, mt)
@@ -340,9 +343,14 @@ export default function ReadingMorphCard({
       return [sa, sb]
     })
     const dividers = qa(A, ".rmc-gdiv").map(r)
+    const titleA = q(A, ".rmc-t")
+    const titleB = q(B, ".rmc-t")
+    const sizeA = titleA ? parseFloat(getComputedStyle(titleA).fontSize) || 25 : 25
+    const sizeB = titleB ? parseFloat(getComputedStyle(titleB).fontSize) || 29 : 29
     geo.current = {
       frame: [{ x: -1, y: -1, w: cr.width + 2, h: cr.height + 2 }, r(q(B, ".rmc-gframe"))],
-      title: [r(q(A, ".rmc-t")), r(q(B, ".rmc-t"))],
+      title: [r(titleA), r(titleB)],
+      titleSize: [sizeA, sizeB],
       author: [r(q(A, ".rmc-a")), r(q(B, ".rmc-a"))],
       btn: [r(q(A, ".rmc-gbtn")), r(q(B, ".rmc-gbtn"))],
       stats: pairs,
@@ -485,7 +493,7 @@ export default function ReadingMorphCard({
       <div ref={ghostA} className="rmc-ghost rmc-ghost-a" aria-hidden="true">
         <div className="rmc-head">
           <div className="rmc-headtxt">
-            <span className="rmc-t" style={{ fontSize: 25 }}>{title}</span>
+            <span className="rmc-t">{title}</span>
             <span className="rmc-a">{author}</span>
           </div>
           <span className="rmc-gbtn">{resumeLabel}</span>
@@ -502,7 +510,7 @@ export default function ReadingMorphCard({
       <div ref={ghostB} className="rmc-ghost rmc-ghost-b" aria-hidden="true">
         <div className="rmc-gframe" />
         <div className="rmc-body">
-          <span className="rmc-t" style={{ fontSize: 29 }}>{title}</span>
+          <span className="rmc-t">{title}</span>
           <span className="rmc-a">{author}</span>
           <p className="rmc-syn">{synopsis}</p>
           <div className="rmc-foot">
