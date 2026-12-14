@@ -42,6 +42,17 @@
   .animate-marquee-reverse {
     animation: marquee-reverse var(--duration, 30s) linear infinite;
   }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
 }
 
 @layer base {

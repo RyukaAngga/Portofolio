@@ -18,7 +18,7 @@ const ProjectCard = React.forwardRef<HTMLDivElement, ProjectCardProps>(
       <div
         ref={ref}
         className={cn(
-          "group relative flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-[#171412]/15 bg-[#f6f4f0] text-[#171412] shadow-sm transition-all duration-500 ease-in-out hover:-translate-y-2 hover:border-[#ff4829] hover:shadow-xl",
+          "group relative flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-[#171412]/15 bg-[#f6f4f0] text-[#171412] shadow-sm transition-all duration-500 ease-in-out hover:-translate-y-2 hover:border-[#075BE8] hover:shadow-xl",
           className
         )}
         {...props}
@@ -35,7 +35,7 @@ const ProjectCard = React.forwardRef<HTMLDivElement, ProjectCardProps>(
 
         {/* Card Content Section */}
         <div className={cn("flex flex-1 flex-col p-6", contentClassName)}>
-          <h3 className="text-xl font-semibold text-[#171412] transition-colors duration-300 group-hover:text-[#ff4829]">
+          <h3 className="text-xl font-semibold text-[#171412] transition-colors duration-300 group-hover:text-[#075BE8]">
             {title}
           </h3>
           <p className="mt-3 flex-1 text-sm leading-relaxed text-[#77716e]">{description}</p>
@@ -45,7 +45,7 @@ const ProjectCard = React.forwardRef<HTMLDivElement, ProjectCardProps>(
             href={link}
             target={link.startsWith("http") ? "_blank" : undefined}
             rel={link.startsWith("http") ? "noopener noreferrer" : undefined}
-            className="group/button mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#ff4829] transition-all duration-300 hover:underline"
+            className="group/button mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#075BE8] transition-all duration-300 hover:underline"
             onClick={(e) => e.stopPropagation()}
           >
             {linkText}

@@ -18,6 +18,7 @@ export interface ExperienceEntry {
   stack: string[]
   badge?: string
   imgSrc: string
+  fullImgSrc?: string
   githubUrl?: string
   liveUrl?: string
   reportUrl?: string
@@ -219,7 +220,7 @@ export const PROJECT_EXPERIENCES: ExperienceEntry[] = [
       'Footer sticky reveal dengan animasi tanda tangan SVG berbasis opentype.js',
     ],
     stack: ['React 19', 'TypeScript', 'Vite', 'Tailwind CSS v4', 'Motion', 'Lenis', 'WebGL2'],
-    imgSrc: '/projects/exp-portofolio.svg',
+    imgSrc: '/projects/gif/portofolio.gif',
     githubUrl: 'https://github.com/RyukaAngga/Portofolio',
     liveUrl: 'https://fachriportfolio.cv',
     year: '2026',
@@ -263,22 +264,24 @@ export const PROJECT_EXPERIENCES: ExperienceEntry[] = [
     year: '2026',
   },
   {
-    id: 'pribadi-items-inventory',
+    id: 'pribadi-avenoir',
     category: 'Projek Pribadi',
-    title: 'Inventory System Management',
-    subtitle: 'Aplikasi manajemen gudang dan stok barang terintegrasi dengan pengajuan barang dan ekspor DataTables.',
+    title: 'Avenoir Kitchen',
+    subtitle: 'Sistem pemesanan restoran berbasis QR Code meja dengan Kitchen Display System dan verifikasi kasir.',
     overview:
-      'Aplikasi manajemen inventaris dan gudang (proyek UJIKOM PPLG) yang menangani seluruh siklus operasional barang: mulai dari pendataan master barang beserta upload gambar, klasifikasi kategori, pengajuan barang karyawan, hingga transaksi barang masuk dan keluar dengan penyesuaian stok otomatis.',
+      'Avenoir Kitchen (proyek UJIKOM Level 2 PPLG) adalah sistem order dan manajemen restoran modern yang memungkinkan pelanggan memindai QR Code unik di meja untuk memesan mandiri, sementara dapur dan kasir memproses pesanan secara terintegrasi.',
     highlights: [
-      'Master barang (CRUD) dengan upload gambar otomatis, fallback default, dan pembersihan file lama',
-      'Alur pengajuan barang multi-status (Menunggu, Disetujui, Ditolak) terhubung relasi user dan barang',
-      'Pencatatan barang masuk (increment stok) dan barang keluar dengan validasi kecukupan stok',
-      'Integrasi DataTables dengan pencarian instan serta ekspor Copy, CSV, Excel, PDF, dan Print',
+      'Self-Service Ordering via QR Code meja yang otomatis dibuat dinamis saat meja baru ditambahkan',
+      'Kitchen Display System (KDS) real-time bagi koki (Pending, Diproses, Siap Disajikan)',
+      'Anti-fraud cashier verification dengan scan QR bukti transaksi khusus untuk pembayaran tunai',
+      'Simulasi dual-payment (Tunai & QRIS) serta dashboard manajemen menu dan transaksi berbasis AdminLTE',
     ],
-    stack: ['Laravel 12', 'PHP 8.2', 'MySQL', 'AdminLTE 3', 'Bootstrap 4', 'DataTables', 'SweetAlert2'],
-    imgSrc: '/projects/exp-items-inventory.svg',
-    githubUrl: 'https://github.com/RyukaAngga/items_inventory',
-    reportUrl: 'https://drive.google.com/file/d/1sH_ir0Vlh3SD19AdBM0Wjv_94LH4aUAL/view?usp=sharing',
+    stack: ['Laravel 12', 'PHP 8.2', 'MySQL', 'Vite', 'AdminLTE', 'Bootstrap', 'Railway'],
+    imgSrc: '/projects/exp-avenoir.webp',
+    fullImgSrc: '/projects/exp-avenoir-full.webp',
+    githubUrl: 'https://github.com/RyukaAngga/Avenoir_Kitchen',
+    liveUrl: 'https://web-production-f8d4b.up.railway.app/',
+    reportUrl: 'https://drive.google.com/file/d/1WcHKWIuKO8ofg-o_75OL3LYkbiBMYMA6/view?usp=sharing',
     year: '2026',
   },
   {
@@ -295,28 +298,28 @@ export const PROJECT_EXPERIENCES: ExperienceEntry[] = [
       'Dashboard statistik admin untuk mengelola koleksi buku, persetujuan pinjam, dan riwayat kembali',
     ],
     stack: ['Laravel 12', 'PHP', 'MySQL', 'Bootstrap', 'JavaScript'],
-    imgSrc: '/projects/exp-bufly.svg',
+    imgSrc: '/projects/exp-bufly.webp',
+    fullImgSrc: '/projects/exp-bufly-full.webp',
     githubUrl: 'https://github.com/RyukaAngga/BUFLY_PerpustakaanDigitalSekolah',
     year: '2026',
   },
   {
-    id: 'pribadi-avenoir',
+    id: 'pribadi-items-inventory',
     category: 'Projek Pribadi',
-    title: 'Avenoir Kitchen',
-    subtitle: 'Sistem pemesanan restoran berbasis QR Code meja dengan Kitchen Display System dan verifikasi kasir.',
+    title: 'Inventory System Management',
+    subtitle: 'Aplikasi manajemen gudang dan stok barang terintegrasi dengan pengajuan barang dan ekspor DataTables.',
     overview:
-      'Avenoir Kitchen (proyek UJIKOM Level 2 PPLG) adalah sistem order dan manajemen restoran modern yang memungkinkan pelanggan memindai QR Code unik di meja untuk memesan mandiri, sementara dapur dan kasir memproses pesanan secara terintegrasi.',
+      'Aplikasi manajemen inventaris dan gudang (proyek UJIKOM PPLG) yang menangani seluruh siklus operasional barang: mulai dari pendataan master barang beserta upload gambar, klasifikasi kategori, pengajuan barang karyawan, hingga transaksi barang masuk dan keluar dengan penyesuaian stok otomatis.',
     highlights: [
-      'Self-Service Ordering via QR Code meja yang otomatis dibuat dinamis saat meja baru ditambahkan',
-      'Kitchen Display System (KDS) real-time bagi koki (Pending, Diproses, Siap Disajikan)',
-      'Anti-fraud cashier verification dengan scan QR bukti transaksi khusus untuk pembayaran tunai',
-      'Simulasi dual-payment (Tunai & QRIS) serta dashboard manajemen menu dan transaksi berbasis AdminLTE',
+      'Master barang (CRUD) dengan upload gambar otomatis, fallback default, dan pembersihan file lama',
+      'Alur pengajuan barang multi-status (Menunggu, Disetujui, Ditolak) terhubung relasi user dan barang',
+      'Pencatatan barang masuk (increment stok) dan barang keluar dengan validasi kecukupan stok',
+      'Integrasi DataTables dengan pencarian instan serta ekspor Copy, CSV, Excel, PDF, dan Print',
     ],
-    stack: ['Laravel 12', 'PHP 8.2', 'MySQL', 'Vite', 'AdminLTE', 'Bootstrap', 'Railway'],
-    imgSrc: '/projects/exp-avenoir.svg',
-    githubUrl: 'https://github.com/RyukaAngga/Avenoir_Kitchen',
-    liveUrl: 'https://web-production-f8d4b.up.railway.app/',
-    reportUrl: 'https://drive.google.com/file/d/1WcHKWIuKO8ofg-o_75OL3LYkbiBMYMA6/view?usp=sharing',
+    stack: ['Laravel 12', 'PHP 8.2', 'MySQL', 'AdminLTE 3', 'Bootstrap 4', 'DataTables', 'SweetAlert2'],
+    imgSrc: '/projects/exp-items-inventory.svg',
+    githubUrl: 'https://github.com/RyukaAngga/items_inventory',
+    reportUrl: 'https://drive.google.com/file/d/1sH_ir0Vlh3SD19AdBM0Wjv_94LH4aUAL/view?usp=sharing',
     year: '2026',
   },
 

@@ -287,9 +287,9 @@ const AuthorInkFilters = (props: SVGProps< SVGSVGElement >) => {
           values='0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0'
         />
         <feComponentTransfer>
-          <feFuncR type='table' tableValues='0.090 0.25 1 0.965' />
-          <feFuncG type='table' tableValues='0.078 0.215 0.282 0.957' />
-          <feFuncB type='table' tableValues='0.071 0.195 0.161 0.941' />
+          <feFuncR type='table' tableValues='0.090 0.25 0.027 0.965' />
+          <feFuncG type='table' tableValues='0.078 0.215 0.357 0.957' />
+          <feFuncB type='table' tableValues='0.071 0.195 0.910 0.941' />
         </feComponentTransfer>
       </filter>
 
@@ -322,7 +322,7 @@ const AuthorCoverDays = (props: SVGProps< SVGSVGElement >) => {
           cx={day.x}
           cy={day.y}
           r={day.marked ? 5 : 3.4}
-          fill={day.marked ? '#ff9f80' : '#a3c8de'}
+          fill={day.marked ? '#075BE8' : '#a3c8de'}
         />
       ))}
     </svg>
@@ -378,13 +378,13 @@ const AuthorCoverPath = (props: SVGProps< SVGSVGElement >) => {
 const AuthorCoverSunrise = (props: SVGProps< SVGSVGElement >) => {
   return (
     <svg viewBox='0 0 100 139' preserveAspectRatio='xMidYMid slice' aria-hidden {...props}>
-      <rect width='100' height='139' fill='#f8dccb' />
-      <circle cx='50' cy='96' r='38' fill='#fbe7da' />
-      <path d='M20 96a30 30 0 0 1 60 0Z' fill='#ff9f80' />
-      <rect y='96' width='100' height='43' fill='#f3c7ae' />
-      <rect x='14' y='104' width='72' height='2.4' rx='1.2' fill='#eab295' />
-      <rect x='24' y='112' width='52' height='2.4' rx='1.2' fill='#eab295' />
-      <rect x='34' y='120' width='32' height='2.4' rx='1.2' fill='#eab295' />
+      <rect width='100' height='139' fill='#d6e5fc' />
+      <circle cx='50' cy='96' r='38' fill='#eaf2fe' />
+      <path d='M20 96a30 30 0 0 1 60 0Z' fill='#075BE8' />
+      <rect y='96' width='100' height='43' fill='#bdd4fa' />
+      <rect x='14' y='104' width='72' height='2.4' rx='1.2' fill='#9bbef7' />
+      <rect x='24' y='112' width='52' height='2.4' rx='1.2' fill='#9bbef7' />
+      <rect x='34' y='120' width='32' height='2.4' rx='1.2' fill='#9bbef7' />
     </svg>
   )
 }
@@ -1855,7 +1855,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 [data-slot='elias'],
 .ea-hero {
   --color-ea-page: #f6f4f0;
-  --color-ea-accent: #ff4829;
+  --color-ea-accent: #075BE8;
   --color-ea-ink: #171412;
   --color-ea-muted: #77716e;
   --color-ea-paper: #efe9df;

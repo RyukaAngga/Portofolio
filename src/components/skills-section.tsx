@@ -59,11 +59,11 @@ export function SkillsSection() {
               <div className='flex h-full flex-col justify-between border border-[#171412] bg-[#171412] p-6 text-[#f6f4f0] sm:p-8'>
                 <div>
                   <div className='flex items-center justify-between border-b border-[#f6f4f0]/15 pb-4'>
-                    <span className='inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.18em] text-[#ff4829] uppercase'>
+                    <span className='inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.18em] text-[#075BE8] uppercase'>
                       <TerminalIcon className='h-3.5 w-3.5' />
                       <span>Active Skill</span>
                     </span>
-                    <ArrowUpRightIcon className='h-4 w-4 text-[#ff4829]' />
+                    <ArrowUpRightIcon className='h-4 w-4 text-[#075BE8]' />
                   </div>
 
                   <AnimatePresence mode='wait'>
@@ -86,7 +86,7 @@ export function SkillsSection() {
                           />
                         </div>
                         <div>
-                          <span className='text-[11px] font-semibold tracking-[0.16em] text-[#ff4829] uppercase'>
+                          <span className='text-[11px] font-semibold tracking-[0.16em] text-[#075BE8] uppercase'>
                             {selected.category}
                           </span>
                           <h3 className='text-2xl font-black tracking-tight text-[#f6f4f0] uppercase sm:text-3xl'>
@@ -95,7 +95,7 @@ export function SkillsSection() {
                         </div>
                       </div>
 
-                      <p className='mt-6 border-l-2 border-[#ff4829] pl-4 text-sm leading-relaxed text-[#f6f4f0]/80'>
+                      <p className='mt-6 border-l-2 border-[#075BE8] pl-4 text-sm leading-relaxed text-[#f6f4f0]/80'>
                         {selected.usage}
                       </p>
                     </m.div>
@@ -104,7 +104,7 @@ export function SkillsSection() {
 
                 <div className='mt-10 flex items-center justify-between border-t border-[#f6f4f0]/15 pt-4 text-[11px] font-semibold tracking-[0.16em] text-[#f6f4f0]/60 uppercase'>
                   <span>Hover or tap skill</span>
-                  <span className='text-[#ff4829]'>{SKILLS.length} Tools</span>
+                  <span className='text-[#075BE8]'>{SKILLS.length} Tools</span>
                 </div>
               </div>
             </m.div>
@@ -122,7 +122,7 @@ export function SkillsSection() {
                       onMouseEnter={() => setSelected(skill)}
                       className={`group flex cursor-pointer items-center justify-between gap-3 border px-4 py-4 text-left transition-colors ${
                         active
-                          ? 'border-[#ff4829] bg-[#ff4829] text-[#f6f4f0]'
+                          ? 'border-[#075BE8] bg-[#075BE8] text-[#f6f4f0]'
                           : 'border-[#171412]/15 bg-[#efe9df] text-[#171412] hover:border-[#171412] hover:bg-[#171412] hover:text-[#f6f4f0]'
                       }`}
                     >
@@ -149,7 +149,7 @@ export function SkillsSection() {
                       </div>
                       <span
                         className={`h-1.5 w-1.5 shrink-0 ${
-                          active ? 'bg-[#f6f4f0]' : 'bg-[#ff4829] opacity-0 group-hover:opacity-100'
+                          active ? 'bg-[#f6f4f0]' : 'bg-[#075BE8] opacity-0 group-hover:opacity-100'
                         }`}
                       />
                     </button>

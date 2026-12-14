@@ -66,7 +66,7 @@ export const ART_PRESETS: Record<ArtPreset, ArtRecipe> = {
   },
   ember: {
     style: "marble",
-    colors: ["#07090c", "#16252c", "#3d5f68", "#1a1416", "#a3201a", "#ef4a2b", "#ff8a5c"],
+    colors: ["#07090c", "#0c1b36", "#1d458a", "#0d1524", "#0644b3", "#075BE8", "#6da6ff"],
     scale: 0.62,
     warp: 3.2,
     angle: -0.5,

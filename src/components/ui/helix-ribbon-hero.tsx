@@ -34,8 +34,10 @@ export interface HelixRibbonHeroProps {
   height?: string
   /** Screen heights of scroll the story takes. */
   screens?: number
-  /** Up to twelve ride the ribbon; the first six fill the closing grid. */
+  /** Up to twelve ride the ribbon. */
   projects?: HelixProject[]
+  /** Six featured builds that fill the closing card grid. */
+  cards?: HelixProject[]
   /** Section eyebrow shown before the grid lands. */
   eyebrow?: string
   /** Field colour. */
@@ -50,7 +52,40 @@ export interface HelixRibbonHeroProps {
 
 const FONT_HREF = "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&display=swap"
 
+/** 12 items on the 3D helix ribbon ("buletan"): WhisperCart & KOMUNITAS AI swapped, Birthday Scrapbook & Hand Tracking swapped, plus real BUFLY & Avenoir images. */
 const DEFAULT_PROJECTS: HelixProject[] = [
+  { src: "/projects/gif/komunitasai.gif", title: "KOMUNITAS AI" },
+  { src: "/projects/exp-handtracking.webp", title: "Hand Tracking Trend" },
+  { src: "/projects/exp-quantforge.webp", title: "QuantForge" },
+  { src: "/projects/gif/whispercart.gif", title: "WhisperCart" },
+  { src: "/projects/gif/teralio.gif", title: "TERALIO" },
+  { src: "/projects/exp-buatsisayang.webp", title: "Birthday Scrapbook" },
+  { src: "/projects/exp-bufly.webp", title: "BUFLY Perpustakaan" },
+  { src: "/projects/exp-avenoir.webp", title: "Avenoir Kitchen" },
+  { src: "/projects/exp-ehs.webp", title: "Emergency Hotline" },
+  { src: "/projects/exp-items-inventory.svg", title: "Inventory Management" },
+  { src: "/projects/exp-sarpras-dea.svg", title: "Sarpras Purple Portal" },
+  { src: "/projects/exp-perpus-siti.svg", title: "Perpus Purple Portal" },
+]
+
+/** 6 closing cards in Section 2: Birthday Scrapbook top-left, WhisperCart top-center, Avenoir Kitchen & BUFLY Perpustakaan included. */
+const DEFAULT_CARDS: HelixProject[] = [
+  {
+    src: "/projects/exp-buatsisayang.webp",
+    title: "Birthday Scrapbook",
+    stack: "HTML5 · CSS3 · Vanilla JS",
+    synopsis: "Website scrapbook ulang tahun mobile-first dengan tekstur kertas berlapis, stiker animasi, piringan vinyl interaktif, kartu lirik, dan pemutar video polaroid.",
+    href: "https://hbdsayanggkuuu-arlo.vercel.app/",
+    stats: [
+      { value: "Vanilla", label: "No Build" },
+      { value: "Mobile", label: "First" },
+      { value: "Audio", label: "Vinyl UI" },
+      { value: "Live", label: "Vercel", restOnly: true },
+    ],
+    scenes: [
+      { src: "/projects/exp-buatsisayang.webp", alt: "Birthday Scrapbook preview" },
+    ],
+  },
   {
     src: "/projects/gif/whispercart.gif",
     title: "WhisperCart",
@@ -66,22 +101,6 @@ const DEFAULT_PROJECTS: HelixProject[] = [
     scenes: [
       { src: "/projects/gif/whispercart.gif", alt: "WhisperCart live preview" },
       { src: "/projects/exp-whispercart.svg", alt: "WhisperCart architecture" },
-    ],
-  },
-  {
-    src: "/projects/exp-buatsisayang.webp",
-    title: "Birthday Scrapbook",
-    stack: "HTML5 · CSS3 · Vanilla JS",
-    synopsis: "Website scrapbook ulang tahun mobile-first dengan tekstur kertas berlapis, stiker animasi, piringan vinyl interaktif, kartu lirik, dan pemutar video polaroid.",
-    href: "https://hbdsayanggkuuu-arlo.vercel.app/",
-    stats: [
-      { value: "Vanilla", label: "No Build" },
-      { value: "Mobile", label: "First" },
-      { value: "Audio", label: "Vinyl UI" },
-      { value: "Live", label: "Vercel", restOnly: true },
-    ],
-    scenes: [
-      { src: "/projects/exp-buatsisayang.webp", alt: "Birthday Scrapbook preview" },
     ],
   },
   {
@@ -101,20 +120,20 @@ const DEFAULT_PROJECTS: HelixProject[] = [
     ],
   },
   {
-    src: "/projects/gif/komunitasai.gif",
-    title: "KOMUNITAS AI",
-    stack: "React · Hono · Bun · Supabase",
-    synopsis: "Portal layanan publik berbasis AI untuk LKS EKKA National Competition 2026: Asisten RAG, Cek Fakta Web Grounding, Mermaid Flowchart, dan pengaduan spasial.",
-    href: "https://komunitasai.web.id",
+    src: "/projects/exp-avenoir.webp",
+    title: "Avenoir Kitchen",
+    stack: "Laravel 12 · MySQL · QR Order",
+    synopsis: "Sistem pemesanan restoran mandiri via QR Code per meja dengan Kitchen Display System real-time, dual-payment (Tunai & QRIS), dan verifikasi kasir anti-fraud.",
+    href: "https://web-production-f8d4b.up.railway.app/",
     stats: [
-      { value: "LKS 2026", label: "National" },
-      { value: "RAG AI", label: "Grounding" },
-      { value: "Bun+Hono", label: "Backend" },
-      { value: "Leaflet", label: "Spatial", restOnly: true },
+      { value: "Laravel", label: "12 MVC" },
+      { value: "QR Code", label: "Self-Order" },
+      { value: "KDS", label: "Realtime" },
+      { value: "QRIS", label: "Payment", restOnly: true },
     ],
     scenes: [
-      { src: "/projects/gif/komunitasai.gif", alt: "KOMUNITAS AI live preview" },
-      { src: "/projects/exp-komunitasai.svg", alt: "KOMUNITAS AI overview" },
+      { src: "/projects/exp-avenoir.webp", alt: "Avenoir Kitchen hero" },
+      { src: "/projects/exp-avenoir-mid.webp", alt: "Avenoir Kitchen menu & ordering flow" },
     ],
   },
   {
@@ -135,27 +154,22 @@ const DEFAULT_PROJECTS: HelixProject[] = [
     ],
   },
   {
-    src: "/projects/exp-handtracking.webp",
-    title: "Hand Tracking Trend",
-    stack: "MediaPipe · Canvas 2D · OpenCV",
-    synopsis: "Aplikasi web & desktop hand tracking real-time yang membentuk 3 poligon filter visual dinamis (Gaussian Blur, Canny Edge, Sepia) di antara ujung jari.",
-    href: "https://handtrackingtrend.netlify.app/",
+    src: "/projects/exp-bufly.webp",
+    title: "BUFLY Perpustakaan",
+    stack: "Laravel 12 · PHP · MySQL",
+    synopsis: "Website perpustakaan digital sekolah multi-role (Siswa & Admin) dengan katalog buku interaktif, filter kategori, peminjaman online, dan pengembalian mandiri.",
+    href: "https://github.com/RyukaAngga/BUFLY_PerpustakaanDigitalSekolah",
     stats: [
-      { value: "MediaPipe", label: "Hands" },
-      { value: "3 Filter", label: "Polygons" },
-      { value: "0.5px", label: "Minimal" },
-      { value: "Live", label: "Netlify", restOnly: true },
+      { value: "Laravel", label: "12 MVC" },
+      { value: "2 Roles", label: "Siswa/Admin" },
+      { value: "MySQL", label: "Realtime" },
+      { value: "Library", label: "UJIKOM", restOnly: true },
     ],
     scenes: [
-      { src: "/projects/exp-handtracking.webp", alt: "Hand Tracking Trend preview" },
+      { src: "/projects/exp-bufly.webp", alt: "BUFLY Perpustakaan hero" },
+      { src: "/projects/exp-bufly-mid.webp", alt: "BUFLY Perpustakaan catalog & highlights" },
     ],
   },
-  { src: "/projects/exp-bufly.svg", title: "BUFLY Perpustakaan" },
-  { src: "/projects/exp-avenoir.svg", title: "Avenoir Kitchen" },
-  { src: "/projects/exp-ehs.webp", title: "Emergency Hotline" },
-  { src: "/projects/exp-items-inventory.svg", title: "Inventory Management" },
-  { src: "/projects/exp-sarpras-dea.svg", title: "Sarpras Purple Portal" },
-  { src: "/projects/exp-perpus-siti.svg", title: "Perpus Purple Portal" },
 ]
 
 // #region motion
@@ -234,6 +248,7 @@ export default function HelixRibbonHero({
   height = "100svh",
   screens = 4,
   projects = DEFAULT_PROJECTS,
+  cards: cardProjects = DEFAULT_CARDS,
   eyebrow = "Selected Builds · Full Stack Projects",
   background = "#f6f4f0",
   foreground = "#171412",
@@ -249,7 +264,7 @@ export default function HelixRibbonHero({
   const gridRef = React.useRef<HTMLDivElement | null>(null)
 
   const ribbon = projects.slice(0, 12).reverse()
-  const tiles = projects.slice(0, 6)
+  const tiles = cardProjects.slice(0, 6)
   const [reduced, setReduced] = React.useState(false)
 
   React.useEffect(() => {

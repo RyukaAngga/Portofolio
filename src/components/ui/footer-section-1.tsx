@@ -58,7 +58,7 @@ export default function Footer1({ signatureKey = 0 }: { signatureKey?: number })
             key={signatureKey}
             text="Fachri Angga"
             fontSize={18}
-            color="#ff4829"
+            color="#075BE8"
             inView={false}
             className="h-12 w-auto max-w-full overflow-visible"
           />
@@ -81,7 +81,7 @@ export default function Footer1({ signatureKey = 0 }: { signatureKey?: number })
               <span className="relative z-10 text-[#f6f4f0]/80 transition-colors duration-200 group-hover:text-[#f6f4f0]">
                 {item.label}
               </span>
-              <span className="absolute inset-x-0 bottom-0 h-[2px] origin-left scale-x-0 bg-[#ff4829] transition-transform duration-300 group-hover:scale-x-100" />
+              <span className="absolute inset-x-0 bottom-0 h-[2px] origin-left scale-x-0 bg-[#075BE8] transition-transform duration-300 group-hover:scale-x-100" />
             </motion.a>
           ))}
         </motion.nav>

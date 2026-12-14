@@ -1,6 +1,7 @@
-import { lazy, Suspense, useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, domAnimation, LazyMotion, m, useMotionValue, useReducedMotion, useSpring } from 'motion/react'
 import {
+  ArrowDownIcon,
   ArrowUpRightIcon,
   AwardIcon,
   CheckIcon,
@@ -52,7 +53,7 @@ function PaginationBar({ page, totalPages, totalItems, pageSize, onPageChange }:
           disabled={page <= 1}
           onClick={() => onPageChange(page - 1)}
           aria-label='Halaman sebelumnya'
-          className='inline-flex h-8 cursor-pointer items-center gap-1 border border-[#171412]/20 bg-[#f6f4f0] px-2.5 font-mono text-[11px] font-semibold tracking-[0.08em] text-[#171412] uppercase transition-colors hover:border-[#ff4829] hover:bg-[#ff4829] hover:text-[#f6f4f0] disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:border-[#171412]/20 disabled:hover:bg-[#f6f4f0] disabled:hover:text-[#171412]'
+          className='inline-flex h-8 cursor-pointer items-center gap-1 border border-[#171412]/20 bg-[#f6f4f0] px-2.5 font-mono text-[11px] font-semibold tracking-[0.08em] text-[#171412] uppercase transition-colors hover:border-[#075BE8] hover:bg-[#075BE8] hover:text-[#f6f4f0] disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:border-[#171412]/20 disabled:hover:bg-[#f6f4f0] disabled:hover:text-[#171412]'
         >
           <ChevronLeftIcon className='h-3.5 w-3.5' />
           <span className='hidden sm:inline'>Prev</span>
@@ -69,7 +70,7 @@ function PaginationBar({ page, totalPages, totalItems, pageSize, onPageChange }:
               aria-current={active ? 'page' : undefined}
               className={`inline-flex h-8 min-w-8 cursor-pointer items-center justify-center border px-2 font-mono text-xs font-semibold tabular-nums transition-colors ${
                 active
-                  ? 'border-[#ff4829] bg-[#ff4829] text-[#f6f4f0]'
+                  ? 'border-[#075BE8] bg-[#075BE8] text-[#f6f4f0]'
                   : 'border-[#171412]/20 bg-[#f6f4f0] text-[#171412] hover:border-[#171412] hover:bg-[#171412] hover:text-[#f6f4f0]'
               }`}
             >
@@ -83,7 +84,7 @@ function PaginationBar({ page, totalPages, totalItems, pageSize, onPageChange }:
           disabled={page >= totalPages}
           onClick={() => onPageChange(page + 1)}
           aria-label='Halaman berikutnya'
-          className='inline-flex h-8 cursor-pointer items-center gap-1 border border-[#171412]/20 bg-[#f6f4f0] px-2.5 font-mono text-[11px] font-semibold tracking-[0.08em] text-[#171412] uppercase transition-colors hover:border-[#ff4829] hover:bg-[#ff4829] hover:text-[#f6f4f0] disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:border-[#171412]/20 disabled:hover:bg-[#f6f4f0] disabled:hover:text-[#171412]'
+          className='inline-flex h-8 cursor-pointer items-center gap-1 border border-[#171412]/20 bg-[#f6f4f0] px-2.5 font-mono text-[11px] font-semibold tracking-[0.08em] text-[#171412] uppercase transition-colors hover:border-[#075BE8] hover:bg-[#075BE8] hover:text-[#f6f4f0] disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:border-[#171412]/20 disabled:hover:bg-[#f6f4f0] disabled:hover:text-[#171412]'
         >
           <span className='hidden sm:inline'>Next</span>
           <ChevronRightIcon className='h-3.5 w-3.5' />
@@ -95,6 +96,7 @@ function PaginationBar({ page, totalPages, totalItems, pageSize, onPageChange }:
 
 export function ExperienceSection() {
   const reduceMotion = useReducedMotion()
+  const folderTrackRef = useRef<HTMLDivElement>(null)
   const [activeCat, setActiveCat] = useState<ExpCategory | null>(null)
   const [page, setPage] = useState(1)
   const [hoveredItem, setHoveredItem] = useState<ExperienceEntry | null>(null)
@@ -157,6 +159,114 @@ export function ExperienceSection() {
     setHoveredItem(item)
   }
 
+  // Mobile/tablet horizontal folder rail: smoothly glides left & loops back when idle,
+  // pauses immediately on user interaction while keeping real bounded scroll limits.
+  useEffect(() => {
+    const track = folderTrackRef.current
+    if (!track || reduceMotion) return
+
+    let rafId = 0
+    let resumeTimer = 0
+    let interacting = false
+    let onScreen = true
+    let dir = 1 // 1 = gliding right (folders move left), -1 = smoothly returning to start
+    let holdUntil = 0
+    let pos = track.scrollLeft
+    let lastTs = 0
+
+    const pauseForInteraction = () => {
+      interacting = true
+      window.clearTimeout(resumeTimer)
+    }
+
+    const scheduleResume = (delayMs = 2400) => {
+      window.clearTimeout(resumeTimer)
+      resumeTimer = window.setTimeout(() => {
+        interacting = false
+        pos = track.scrollLeft
+        lastTs = 0
+      }, delayMs)
+    }
+
+    const onPointerDown = () => pauseForInteraction()
+    const onPointerUp = () => scheduleResume(2400)
+    const onTouchStart = () => pauseForInteraction()
+    const onTouchEnd = () => scheduleResume(2400)
+    const onWheel = () => {
+      pauseForInteraction()
+      scheduleResume(2200)
+    }
+    const onFocusIn = () => pauseForInteraction()
+    const onFocusOut = () => scheduleResume(2000)
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        onScreen = !!entry?.isIntersecting
+        if (!onScreen) lastTs = 0
+      },
+      { threshold: 0.05 },
+    )
+    io.observe(track)
+
+    const step = (ts: number) => {
+      const maxScroll = track.scrollWidth - track.clientWidth
+      if (onScreen && !interacting && activeCat === null && maxScroll > 4) {
+        if (!lastTs) {
+          lastTs = ts
+          pos = track.scrollLeft
+        }
+        const dt = Math.min(0.05, (ts - lastTs) / 1000)
+        lastTs = ts
+
+        if (ts >= holdUntil) {
+          // Sync with actual scrollLeft if user flung momentum scroll
+          if (Math.abs(track.scrollLeft - pos) > 3) {
+            pos = track.scrollLeft
+          }
+          const speed = dir === 1 ? 28 : 44 // px/sec: gentle glide left, smooth return
+          pos += dir * speed * dt
+          if (pos >= maxScroll) {
+            pos = maxScroll
+            dir = -1
+            holdUntil = ts + 750
+          } else if (pos <= 0) {
+            pos = 0
+            dir = 1
+            holdUntil = ts + 750
+          }
+          track.scrollLeft = pos
+        }
+      } else {
+        lastTs = 0
+      }
+      rafId = requestAnimationFrame(step)
+    }
+
+    track.addEventListener('pointerdown', onPointerDown, { passive: true })
+    track.addEventListener('pointerup', onPointerUp, { passive: true })
+    track.addEventListener('pointercancel', onPointerUp, { passive: true })
+    track.addEventListener('touchstart', onTouchStart, { passive: true })
+    track.addEventListener('touchend', onTouchEnd, { passive: true })
+    track.addEventListener('wheel', onWheel, { passive: true })
+    track.addEventListener('focusin', onFocusIn)
+    track.addEventListener('focusout', onFocusOut)
+    rafId = requestAnimationFrame(step)
+
+    return () => {
+      cancelAnimationFrame(rafId)
+      window.clearTimeout(resumeTimer)
+      io.disconnect()
+      track.removeEventListener('pointerdown', onPointerDown)
+      track.removeEventListener('pointerup', onPointerUp)
+      track.removeEventListener('pointercancel', onPointerUp)
+      track.removeEventListener('touchstart', onTouchStart)
+      track.removeEventListener('touchend', onTouchEnd)
+      track.removeEventListener('wheel', onWheel)
+      track.removeEventListener('focusin', onFocusIn)
+      track.removeEventListener('focusout', onFocusOut)
+    }
+  }, [reduceMotion, activeCat])
+
   // Close modal on Escape and lock body scroll while open
   useEffect(() => {
     if (!selectedItem) return
@@ -189,12 +299,16 @@ export function ExperienceSection() {
             </span>
           </div>
 
-          {/* 6 Compact Glass Folders in 1 Horizontal Row */}
-          <div className='mt-6 grid grid-cols-2 justify-items-center gap-x-3 gap-y-12 overflow-visible pt-14 pb-4 sm:grid-cols-3 lg:grid-cols-6'>
+          {/* 6 Compact Glass Folders: horizontal auto-sliding rail on mobile/tablet, 6-col row on desktop */}
+          <div
+            ref={folderTrackRef}
+            data-lenis-prevent=''
+            className='no-scrollbar mt-4 flex flex-nowrap items-end gap-5 overflow-x-auto px-3 pt-20 pb-5 lg:mt-6 lg:grid lg:grid-cols-6 lg:justify-items-center lg:gap-x-3 lg:overflow-visible lg:px-0 lg:pt-14 lg:pb-4'
+          >
             {FOLDERS.map((folder, idx) => {
               const isOpen = activeCat === folder.id
               return (
-                <div key={folder.id} className='flex flex-col items-center overflow-visible'>
+                <div key={folder.id} className='flex shrink-0 flex-col items-center overflow-visible'>
                   <GlassFolder
                     label={folder.label}
                     tone={folder.tone}
@@ -245,7 +359,7 @@ export function ExperienceSection() {
                       setActiveCat(null)
                     }}
                     aria-label='Close certificates'
-                    className='inline-flex cursor-pointer items-center gap-1.5 border border-[#171412]/20 bg-[#efe9df] px-3 py-1.5 text-[11px] font-semibold tracking-[0.1em] text-[#171412] uppercase transition-colors hover:border-[#ff4829] hover:bg-[#ff4829] hover:text-[#f6f4f0]'
+                    className='inline-flex cursor-pointer items-center gap-1.5 border border-[#171412]/20 bg-[#efe9df] px-3 py-1.5 text-[11px] font-semibold tracking-[0.1em] text-[#171412] uppercase transition-colors hover:border-[#075BE8] hover:bg-[#075BE8] hover:text-[#f6f4f0]'
                   >
                     <XIcon className='h-3.5 w-3.5' />
                     <span>Close</span>
@@ -259,7 +373,7 @@ export function ExperienceSection() {
                         href={cert.href}
                         target='_blank'
                         rel='noopener noreferrer'
-                        className='group block rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff4829] focus-visible:ring-offset-4 focus-visible:ring-offset-[#f6f4f0]'
+                        className='group block rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#075BE8] focus-visible:ring-offset-4 focus-visible:ring-offset-[#f6f4f0]'
                       >
                         <InkReveal
                           src={cert.imgSrc}
@@ -278,10 +392,10 @@ export function ExperienceSection() {
                           className='rounded-lg border border-[#171412]/10 bg-[#f6f4f0]'
                         />
                         <div className='mt-3 flex items-start justify-between gap-2'>
-                          <p className='font-serif text-lg leading-snug text-[#171412] transition-colors group-hover:text-[#ff4829]'>
+                          <p className='font-serif text-lg leading-snug text-[#171412] transition-colors group-hover:text-[#075BE8]'>
                             {cert.title}
                           </p>
-                          <ArrowUpRightIcon className='mt-1 h-4 w-4 shrink-0 text-[#77716e] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#ff4829]' />
+                          <ArrowUpRightIcon className='mt-1 h-4 w-4 shrink-0 text-[#77716e] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#075BE8]' />
                         </div>
                         <p className='mt-0.5 text-xs text-[#77716e]'>{cert.issuer}</p>
                       </a>
@@ -308,7 +422,7 @@ export function ExperienceSection() {
                 className='mt-8 border border-[#171412]/12 bg-[#f6f4f0] p-5 text-[#171412] sm:p-8'
               >
                 <div className='flex items-center justify-between pb-4'>
-                  <span className='text-[11px] font-bold tracking-[0.18em] text-[#ff4829] uppercase'>
+                  <span className='text-[11px] font-bold tracking-[0.18em] text-[#075BE8] uppercase'>
                     Praktik Kerja Lapangan (0)
                   </span>
                   <button
@@ -318,7 +432,7 @@ export function ExperienceSection() {
                       setActiveCat(null)
                     }}
                     aria-label='Close PKL folder'
-                    className='inline-flex cursor-pointer items-center gap-1.5 border border-[#171412]/20 bg-[#efe9df] px-3 py-1.5 text-[11px] font-semibold tracking-[0.1em] text-[#171412] uppercase transition-colors hover:border-[#ff4829] hover:bg-[#ff4829] hover:text-[#f6f4f0]'
+                    className='inline-flex cursor-pointer items-center gap-1.5 border border-[#171412]/20 bg-[#efe9df] px-3 py-1.5 text-[11px] font-semibold tracking-[0.1em] text-[#171412] uppercase transition-colors hover:border-[#075BE8] hover:bg-[#075BE8] hover:text-[#f6f4f0]'
                   >
                     <XIcon className='h-3.5 w-3.5' />
                     <span>Close</span>
@@ -348,7 +462,7 @@ export function ExperienceSection() {
                 className='mt-8 border border-[#171412]/12 bg-[#efe9df] p-4 text-[#171412] sm:p-8'
               >
                 <div className='flex items-center justify-between pb-4'>
-                  <span className='text-[11px] font-bold tracking-[0.18em] text-[#ff4829] uppercase'>
+                  <span className='text-[11px] font-bold tracking-[0.18em] text-[#075BE8] uppercase'>
                     {activeCat === 'All' ? 'Semua Experience' : activeCat} ({visibleItems.length})
                   </span>
                   <button
@@ -358,7 +472,7 @@ export function ExperienceSection() {
                       setActiveCat(null)
                     }}
                     aria-label='Close folder items'
-                    className='inline-flex cursor-pointer items-center gap-1.5 border border-[#171412]/20 bg-[#f6f4f0] px-3 py-1.5 text-[11px] font-semibold tracking-[0.1em] text-[#171412] uppercase transition-colors hover:border-[#ff4829] hover:bg-[#ff4829] hover:text-[#f6f4f0]'
+                    className='inline-flex cursor-pointer items-center gap-1.5 border border-[#171412]/20 bg-[#f6f4f0] px-3 py-1.5 text-[11px] font-semibold tracking-[0.1em] text-[#171412] uppercase transition-colors hover:border-[#075BE8] hover:bg-[#075BE8] hover:text-[#f6f4f0]'
                   >
                     <XIcon className='h-3.5 w-3.5' />
                     <span>Close</span>
@@ -389,13 +503,13 @@ export function ExperienceSection() {
                               {item.title}
                             </h3>
                             {item.badge ? (
-                              <span className='inline-flex items-center gap-1 border border-[#ff4829]/30 bg-[#ff4829]/10 px-2 py-0.5 font-mono text-[10px] font-semibold tracking-[0.06em] text-[#ff4829] uppercase'>
+                              <span className='inline-flex items-center gap-1 border border-[#075BE8]/30 bg-[#075BE8]/10 px-2 py-0.5 font-mono text-[10px] font-semibold tracking-[0.06em] text-[#075BE8] uppercase'>
                                 <AwardIcon className='h-3 w-3 shrink-0' />
                                 {item.badge}
                               </span>
                             ) : null}
                             <ArrowUpRightIcon
-                              className={`h-4 w-4 shrink-0 text-[#ff4829] transition-all duration-200 ${
+                              className={`h-4 w-4 shrink-0 text-[#075BE8] transition-all duration-200 ${
                                 isHovered
                                   ? 'translate-x-0.5 -translate-y-0.5 opacity-100'
                                   : 'opacity-40 sm:opacity-0'
@@ -494,7 +608,7 @@ export function ExperienceSection() {
                       {selectedItem.category} · {selectedItem.year}
                     </span>
                     {selectedItem.badge ? (
-                      <span className='inline-flex items-center gap-1 border border-[#ff4829]/30 bg-[#ff4829]/10 px-2 py-0.5 font-mono text-[10px] font-semibold tracking-[0.06em] text-[#ff4829] uppercase'>
+                      <span className='inline-flex items-center gap-1 border border-[#075BE8]/30 bg-[#075BE8]/10 px-2 py-0.5 font-mono text-[10px] font-semibold tracking-[0.06em] text-[#075BE8] uppercase'>
                         <AwardIcon className='h-3 w-3 shrink-0' />
                         {selectedItem.badge}
                       </span>
@@ -504,19 +618,38 @@ export function ExperienceSection() {
                     type='button'
                     onClick={() => setSelectedItem(null)}
                     aria-label='Tutup detail projek'
-                    className='inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center border border-[#171412]/20 bg-[#efe9df] text-[#171412] transition-colors hover:border-[#ff4829] hover:bg-[#ff4829] hover:text-[#f6f4f0]'
+                    className='inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center border border-[#171412]/20 bg-[#efe9df] text-[#171412] transition-colors hover:border-[#075BE8] hover:bg-[#075BE8] hover:text-[#f6f4f0]'
                   >
                     <XIcon className='h-4 w-4' />
                   </button>
                 </div>
 
-                {/* Preview Image / GIF */}
-                <div className='border-b border-[#171412]/10 bg-[#171412]'>
-                  <img
-                    src={selectedItem.imgSrc}
-                    alt={selectedItem.title}
-                    className='aspect-[16/9] w-full object-cover'
-                  />
+                {/* Preview Image / GIF / Scrollable Full-Page Preview */}
+                <div className='relative border-b border-[#171412]/10 bg-[#171412]'>
+                  {selectedItem.fullImgSrc ? (
+                    <>
+                      <div
+                        data-lenis-prevent=''
+                        className='aspect-[16/9] w-full overflow-y-auto overscroll-contain bg-[#f6f4f0]'
+                      >
+                        <img
+                          src={selectedItem.fullImgSrc}
+                          alt={selectedItem.title}
+                          className='block h-auto w-full'
+                        />
+                      </div>
+                      <span className='pointer-events-none absolute right-3 bottom-3 inline-flex items-center gap-1.5 border border-[#f6f4f0]/20 bg-[#171412]/85 px-2.5 py-1 font-mono text-[10px] font-semibold tracking-[0.12em] text-[#f6f4f0] uppercase backdrop-blur-xs'>
+                        <ArrowDownIcon className='h-3 w-3 text-[#075BE8]' />
+                        <span>Scroll preview</span>
+                      </span>
+                    </>
+                  ) : (
+                    <img
+                      src={selectedItem.imgSrc}
+                      alt={selectedItem.title}
+                      className='aspect-[16/9] w-full object-cover'
+                    />
+                  )}
                 </div>
 
                 {/* Modal Content */}
@@ -541,7 +674,7 @@ export function ExperienceSection() {
                       <ul className='mt-3 space-y-2'>
                         {selectedItem.highlights.map((point) => (
                           <li key={point} className='flex items-start gap-2.5 text-sm leading-relaxed text-[#171412]/85'>
-                            <CheckIcon className='mt-1 h-3.5 w-3.5 shrink-0 text-[#ff4829]' />
+                            <CheckIcon className='mt-1 h-3.5 w-3.5 shrink-0 text-[#075BE8]' />
                             <span>{point}</span>
                           </li>
                         ))}
@@ -575,7 +708,7 @@ export function ExperienceSection() {
                         href={selectedItem.liveUrl}
                         target='_blank'
                         rel='noopener noreferrer'
-                        className='inline-flex items-center gap-2 border border-[#ff4829] bg-[#ff4829] px-4 py-2.5 text-xs font-semibold tracking-[0.1em] text-[#f6f4f0] uppercase transition-colors hover:border-[#171412] hover:bg-[#171412]'
+                        className='inline-flex items-center gap-2 border border-[#075BE8] bg-[#075BE8] px-4 py-2.5 text-xs font-semibold tracking-[0.1em] text-[#f6f4f0] uppercase transition-colors hover:border-[#171412] hover:bg-[#171412]'
                       >
                         <ExternalLinkIcon className='h-3.5 w-3.5' />
                         <span>Live Demo</span>
@@ -600,7 +733,7 @@ export function ExperienceSection() {
                         href={selectedItem.reportUrl}
                         target='_blank'
                         rel='noopener noreferrer'
-                        className='inline-flex items-center gap-2 border border-[#171412]/25 bg-[#f6f4f0] px-4 py-2.5 text-xs font-semibold tracking-[0.1em] text-[#171412] uppercase transition-colors hover:border-[#ff4829] hover:bg-[#ff4829] hover:text-[#f6f4f0]'
+                        className='inline-flex items-center gap-2 border border-[#171412]/25 bg-[#f6f4f0] px-4 py-2.5 text-xs font-semibold tracking-[0.1em] text-[#171412] uppercase transition-colors hover:border-[#075BE8] hover:bg-[#075BE8] hover:text-[#f6f4f0]'
                       >
                         <FileTextIcon className='h-3.5 w-3.5' />
                         <span>Laporan / Proposal</span>
@@ -612,7 +745,7 @@ export function ExperienceSection() {
                         href={selectedItem.documentUrl}
                         target='_blank'
                         rel='noopener noreferrer'
-                        className='inline-flex items-center gap-2 border border-[#ff4829] bg-[#ff4829] px-4 py-2.5 text-xs font-semibold tracking-[0.1em] text-[#f6f4f0] uppercase transition-colors hover:border-[#171412] hover:bg-[#171412]'
+                        className='inline-flex items-center gap-2 border border-[#075BE8] bg-[#075BE8] px-4 py-2.5 text-xs font-semibold tracking-[0.1em] text-[#f6f4f0] uppercase transition-colors hover:border-[#171412] hover:bg-[#171412]'
                       >
                         <ExternalLinkIcon className='h-3.5 w-3.5' />
                         <span>Buka Sertifikat</span>

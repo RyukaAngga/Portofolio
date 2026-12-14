@@ -153,7 +153,7 @@ export interface SignatureProps {
 
 export function Signature({
   text = "Fachri Angga",
-  color = "#ff4829",
+  color = "#075BE8",
   fontSize = 18,
   duration = 0.9,
   delay = 0,
