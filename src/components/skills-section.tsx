@@ -49,7 +49,7 @@ export function SkillsSection() {
         className='relative z-10 w-full bg-[#f6f4f0] py-16 text-[#171412] sm:py-24'
       >
         <div className='mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10'>
-          <p className='sticky top-4 z-20 pointer-events-none text-[12px] font-bold tracking-[0.14em] text-[#171412]/75 uppercase'>
+          <p className='sticky top-4 z-30 pointer-events-none w-fit text-[12px] font-bold tracking-[0.14em] text-white uppercase mix-blend-difference'>
             Technical Skills · Tools &amp; Frameworks
           </p>
 

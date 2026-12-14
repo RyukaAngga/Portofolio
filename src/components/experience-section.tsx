@@ -159,45 +159,40 @@ export function ExperienceSection() {
     setHoveredItem(item)
   }
 
-  // Mobile/tablet horizontal folder rail: smoothly glides left & loops back when idle,
-  // pauses immediately on user interaction while keeping real bounded scroll limits.
+  // Mobile/tablet horizontal folder rail: edge-to-edge smooth auto-sliding loop with instant resume
+  // (0ms delay after touch/drag release) and real bounded scroll limits.
   useEffect(() => {
     const track = folderTrackRef.current
     if (!track || reduceMotion) return
 
     let rafId = 0
-    let resumeTimer = 0
+    let wheelTimer = 0
     let interacting = false
     let onScreen = true
     let dir = 1 // 1 = gliding right (folders move left), -1 = smoothly returning to start
-    let holdUntil = 0
     let pos = track.scrollLeft
     let lastTs = 0
 
     const pauseForInteraction = () => {
       interacting = true
-      window.clearTimeout(resumeTimer)
+      window.clearTimeout(wheelTimer)
     }
 
-    const scheduleResume = (delayMs = 2400) => {
-      window.clearTimeout(resumeTimer)
-      resumeTimer = window.setTimeout(() => {
-        interacting = false
-        pos = track.scrollLeft
-        lastTs = 0
-      }, delayMs)
+    const resumeImmediately = () => {
+      window.clearTimeout(wheelTimer)
+      interacting = false
+      pos = track.scrollLeft
+      lastTs = 0
     }
 
     const onPointerDown = () => pauseForInteraction()
-    const onPointerUp = () => scheduleResume(2400)
+    const onPointerUp = () => resumeImmediately()
     const onTouchStart = () => pauseForInteraction()
-    const onTouchEnd = () => scheduleResume(2400)
+    const onTouchEnd = () => resumeImmediately()
     const onWheel = () => {
       pauseForInteraction()
-      scheduleResume(2200)
+      wheelTimer = window.setTimeout(resumeImmediately, 120)
     }
-    const onFocusIn = () => pauseForInteraction()
-    const onFocusOut = () => scheduleResume(2000)
 
     const io = new IntersectionObserver(
       ([entry]) => {
@@ -218,24 +213,20 @@ export function ExperienceSection() {
         const dt = Math.min(0.05, (ts - lastTs) / 1000)
         lastTs = ts
 
-        if (ts >= holdUntil) {
-          // Sync with actual scrollLeft if user flung momentum scroll
-          if (Math.abs(track.scrollLeft - pos) > 3) {
-            pos = track.scrollLeft
-          }
-          const speed = dir === 1 ? 28 : 44 // px/sec: gentle glide left, smooth return
-          pos += dir * speed * dt
-          if (pos >= maxScroll) {
-            pos = maxScroll
-            dir = -1
-            holdUntil = ts + 750
-          } else if (pos <= 0) {
-            pos = 0
-            dir = 1
-            holdUntil = ts + 750
-          }
-          track.scrollLeft = pos
+        // Keep in sync with browser scroll position
+        if (Math.abs(track.scrollLeft - pos) > 2) {
+          pos = track.scrollLeft
         }
+        const speed = dir === 1 ? 30 : 46
+        pos += dir * speed * dt
+        if (pos >= maxScroll) {
+          pos = maxScroll
+          dir = -1
+        } else if (pos <= 0) {
+          pos = 0
+          dir = 1
+        }
+        track.scrollLeft = pos
       } else {
         lastTs = 0
       }
@@ -247,23 +238,21 @@ export function ExperienceSection() {
     track.addEventListener('pointercancel', onPointerUp, { passive: true })
     track.addEventListener('touchstart', onTouchStart, { passive: true })
     track.addEventListener('touchend', onTouchEnd, { passive: true })
+    track.addEventListener('touchcancel', onTouchEnd, { passive: true })
     track.addEventListener('wheel', onWheel, { passive: true })
-    track.addEventListener('focusin', onFocusIn)
-    track.addEventListener('focusout', onFocusOut)
     rafId = requestAnimationFrame(step)
 
     return () => {
       cancelAnimationFrame(rafId)
-      window.clearTimeout(resumeTimer)
+      window.clearTimeout(wheelTimer)
       io.disconnect()
       track.removeEventListener('pointerdown', onPointerDown)
       track.removeEventListener('pointerup', onPointerUp)
       track.removeEventListener('pointercancel', onPointerUp)
       track.removeEventListener('touchstart', onTouchStart)
       track.removeEventListener('touchend', onTouchEnd)
+      track.removeEventListener('touchcancel', onTouchEnd)
       track.removeEventListener('wheel', onWheel)
-      track.removeEventListener('focusin', onFocusIn)
-      track.removeEventListener('focusout', onFocusOut)
     }
   }, [reduceMotion, activeCat])
 
@@ -299,11 +288,11 @@ export function ExperienceSection() {
             </span>
           </div>
 
-          {/* 6 Compact Glass Folders: horizontal auto-sliding rail on mobile/tablet, 6-col row on desktop */}
+          {/* 6 Compact Glass Folders: full-bleed edge-to-edge auto-sliding rail on mobile/tablet, 6-col row on desktop */}
           <div
             ref={folderTrackRef}
             data-lenis-prevent=''
-            className='no-scrollbar mt-4 flex flex-nowrap items-end gap-5 overflow-x-auto px-3 pt-20 pb-5 lg:mt-6 lg:grid lg:grid-cols-6 lg:justify-items-center lg:gap-x-3 lg:overflow-visible lg:px-0 lg:pt-14 lg:pb-4'
+            className='no-scrollbar -mx-4 mt-4 flex flex-nowrap items-end gap-5 overflow-x-auto px-4 pt-20 pb-5 sm:-mx-6 sm:px-6 lg:mx-0 lg:mt-6 lg:grid lg:grid-cols-6 lg:justify-items-center lg:gap-x-3 lg:overflow-visible lg:px-0 lg:pt-14 lg:pb-4'
           >
             {FOLDERS.map((folder, idx) => {
               const isOpen = activeCat === folder.id

@@ -109,18 +109,18 @@ const R_IN = R_OUT - INSET
 const OMEGA = 6
 
 const css =
-  ".rmc-card{position:relative;flex:none;max-width:100%;overflow:hidden;border-radius:22px;contain:layout paint;isolation:isolate;background:#fff;font-family:Geist,'Inter',ui-sans-serif,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;outline:none;box-shadow:0 28px 60px -24px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.06)}" +
+  ".rmc-card{position:relative;flex:none;max-width:100%;overflow:hidden;border-radius:22px;container-type:inline-size;contain:layout paint;isolation:isolate;background:#fff;font-family:Geist,'Inter',ui-sans-serif,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;outline:none;box-shadow:0 28px 60px -24px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.06)}" +
   ".rmc-card *,.rmc-card *::before,.rmc-card *::after{box-sizing:border-box}" +
   ".rmc-card img{max-width:none}" +
   ".rmc-card:focus-visible{box-shadow:0 28px 60px -24px rgba(0,0,0,.45),0 0 0 2px #075BE8}" +
   ".rmc-ghost{position:absolute;inset:0;visibility:hidden;pointer-events:none;display:flex;flex-direction:column}" +
-  ".rmc-ghost-a{padding:22px 24px 22px;container-type:inline-size}" +
+  ".rmc-ghost-a{padding:22px 24px 22px}" +
   ".rmc-ghost-a .rmc-head{display:flex;align-items:center;gap:14px}" +
   ".rmc-ghost-a .rmc-headtxt{flex:1;min-width:0}" +
   ".rmc-ghost-a .rmc-gstats{margin-top:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}" +
   ".rmc-ghost-a .rmc-gstat{padding:0 10px 0 14px}" +
   ".rmc-ghost-a .rmc-gstat:first-child{padding-left:0}" +
-  ".rmc-ghost-b{padding:7px;container-type:inline-size}" +
+  ".rmc-ghost-b{padding:7px}" +
   ".rmc-ghost-b .rmc-gframe{flex:1 1 auto;min-height:96px}" +
   ".rmc-ghost-b .rmc-body{flex:none;padding:16px 12px 10px 12px}" +
   ".rmc-ghost-b .rmc-foot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:16px}" +
@@ -161,9 +161,8 @@ const css =
   ".rmc-btn>.rmc-bl{position:absolute;inset:0;display:grid;place-items:center}.rmc-btn>.rmc-bl-l{color:#fbfaf8}.rmc-btn>.rmc-bl-d{color:#151517}" +
   ".rmc-btn:focus-visible,.rmc-arrow:focus-visible,.rmc-dot:focus-visible{outline:2px solid #075BE8;outline-offset:2px}" +
   ".rmc-btnshadow{position:absolute;left:0;top:0;border-radius:999px;pointer-events:none;box-shadow:0 10px 22px -8px rgba(0,0,0,.35);z-index:2}" +
-  "@container (max-width:340px){.rmc-ghost-a .rmc-gstats{grid-template-columns:repeat(4,auto);justify-content:space-between}.rmc-ghost-a .rmc-gstat{padding:0 0 0 8px}}" +
-  "@container (max-width:340px){.rmc-ghost-b .rmc-gbtn{flex:1 1 100%;margin-left:0}}" +
-  "@container (max-width:240px){.rmc-ghost-a{padding:12px 12px 12px}.rmc-ghost-a .rmc-head{gap:6px}.rmc-ghost-a .rmc-t{font-size:14px}.rmc-ghost-b .rmc-t{font-size:15px}.rmc-a{font-size:10px}.rmc-syn{font-size:10px;line-height:1.35;margin-top:6px;-webkit-line-clamp:2}.rmc-ghost-a .rmc-gbtn,.rmc-ghost-b .rmc-gbtn{height:24px;padding:0 9px;font-size:10px}.rmc-ghost-a .rmc-gstats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:6px}.rmc-ghost-a .rmc-gstat{padding:0 4px 0 6px}.rmc-ghost-b .rmc-body{padding:10px 8px 6px}.rmc-ghost-b .rmc-foot{gap:6px 8px;margin-top:8px}.rmc-ghost-b .rmc-gstats{gap:10px}.rmc-sv{font-size:11px}.rmc-sl{font-size:9px;margin-top:1px}.rmc-btn{font-size:10px}}"
+  "@container (max-width:360px){.rmc-ghost-a{padding:16px 16px}.rmc-ghost-a .rmc-head{gap:10px}.rmc-ghost-a .rmc-t{font-size:19px}.rmc-ghost-b .rmc-t{font-size:21px}.rmc-a{font-size:11.5px}.rmc-syn{font-size:11.5px;line-height:1.4;margin-top:8px;-webkit-line-clamp:2}.rmc-ghost-a .rmc-gbtn{height:32px;padding:0 14px;font-size:11.5px}.rmc-ghost-b .rmc-gbtn{height:34px;padding:0 14px;font-size:11.5px}.rmc-btn{font-size:11px}.rmc-ghost-a .rmc-gstats{grid-template-columns:repeat(4,auto);justify-content:space-between}.rmc-ghost-a .rmc-gstat{padding:0 0 0 8px}.rmc-ghost-b .rmc-gframe{min-height:80px}.rmc-ghost-b .rmc-body{padding:12px 10px 8px}.rmc-ghost-b .rmc-foot{margin-top:10px;gap:8px 12px}.rmc-ghost-b .rmc-gstats{gap:12px}.rmc-sv{font-size:13.5px}.rmc-sl{font-size:10px;margin-top:2px}}" +
+  "@container (max-width:260px){.rmc-ghost-a{padding:11px 11px}.rmc-ghost-a .rmc-head{gap:6px}.rmc-ghost-a .rmc-t{font-size:13px}.rmc-ghost-b .rmc-t{font-size:13.5px}.rmc-a{font-size:9.5px;margin-top:2px}.rmc-ghost-b .rmc-a{margin-top:2px}.rmc-syn{display:none}.rmc-ghost-a .rmc-gbtn,.rmc-ghost-b .rmc-gbtn{height:22px;padding:0 8px;font-size:9.5px}.rmc-btn{font-size:9.5px}.rmc-ghost-a .rmc-gstats{grid-template-columns:repeat(2,minmax(0,1fr));justify-content:stretch}.rmc-ghost-a .rmc-gstats>div:nth-child(n+3){display:none}.rmc-ghost-a .rmc-gstat{padding:0 4px 0 8px}.rmc-ghost-b{padding:5px}.rmc-ghost-b .rmc-gframe{min-height:68px}.rmc-ghost-b .rmc-body{padding:8px 6px 5px}.rmc-ghost-b .rmc-foot{flex-wrap:nowrap;justify-content:space-between;gap:6px;margin-top:8px}.rmc-ghost-b .rmc-gstats{gap:10px}.rmc-ghost-b .rmc-gstats>div:nth-child(n+3){display:none}.rmc-ghost-b .rmc-gbtn{flex:none;margin-left:auto}.rmc-sv{font-size:10.5px}.rmc-sl{font-size:8.5px;margin-top:1px}.rmc-arrow{width:22px;height:22px;margin-top:-11px}.rmc-arrow svg{width:11px;height:11px}}"
 
 type Live = {
   frame: HTMLDivElement | null
@@ -297,6 +296,13 @@ export default function ReadingMorphCard({
     g.stats.forEach((p, i) => {
       const el = L.stats[i]
       if (!el) return
+      const hidden = p[0].w < 1 || p[0].h < 1
+      if (hidden) {
+        el.style.visibility = "hidden"
+        el.style.opacity = "0"
+        return
+      }
+      el.style.visibility = "visible"
       const r = at(p, m)
       place(el, r)
       el.style.opacity = String(stats[i] && stats[i].restOnly ? 1 - seg(m, 0, 0.25) : 1)
@@ -305,15 +311,27 @@ export default function ReadingMorphCard({
     g.dividers.forEach((d, i) => {
       const el = L.dividers[i]
       if (!el) return
+      if (d.h < 1) {
+        el.style.visibility = "hidden"
+        el.style.opacity = "0"
+        return
+      }
+      el.style.visibility = "visible"
       place(el, d)
       el.style.height = d.h + "px"
       el.style.opacity = String(1 - seg(m, 0, 0.2))
     })
     const syn = seg(m, 0.84, 1)
     if (L.syn) {
-      L.syn.style.transform = "translate3d(" + g.synopsis.x + "px," + (g.synopsis.y + (1 - syn) * 8) + "px,0)"
-      L.syn.style.width = g.synopsis.w + "px"
-      L.syn.style.opacity = String(syn)
+      if (g.synopsis.h < 2 || g.synopsis.w < 2) {
+        L.syn.style.visibility = "hidden"
+        L.syn.style.opacity = "0"
+      } else {
+        L.syn.style.visibility = "visible"
+        L.syn.style.transform = "translate3d(" + g.synopsis.x + "px," + (g.synopsis.y + (1 - syn) * 8) + "px,0)"
+        L.syn.style.width = g.synopsis.w + "px"
+        L.syn.style.opacity = String(syn)
+      }
     }
   }, [n, stats])
 
