@@ -9,6 +9,7 @@ import {
   ChevronRightIcon,
   ExternalLinkIcon,
   FileTextIcon,
+  SmartphoneIcon,
   XIcon,
 } from 'lucide-react'
 import GlassFolder from '@/components/ui/glass-folder-cards'
@@ -190,6 +191,7 @@ export function ExperienceSection() {
     const onTouchStart = () => pauseForInteraction()
     const onTouchEnd = () => resumeImmediately()
     const onWheel = () => {
+      if (track.scrollWidth <= track.clientWidth + 4) return
       pauseForInteraction()
       wheelTimer = window.setTimeout(resumeImmediately, 120)
     }
@@ -291,7 +293,6 @@ export function ExperienceSection() {
           {/* 6 Compact Glass Folders: full-bleed edge-to-edge auto-sliding rail on mobile/tablet, 6-col row on desktop */}
           <div
             ref={folderTrackRef}
-            data-lenis-prevent=''
             className='no-scrollbar -mx-4 mt-4 flex flex-nowrap items-end gap-5 overflow-x-auto px-4 pt-20 pb-5 sm:-mx-6 sm:px-6 lg:mx-0 lg:mt-6 lg:grid lg:grid-cols-6 lg:justify-items-center lg:gap-x-3 lg:overflow-visible lg:px-0 lg:pt-14 lg:pb-4'
           >
             {FOLDERS.map((folder, idx) => {
@@ -493,7 +494,11 @@ export function ExperienceSection() {
                             </h3>
                             {item.badge ? (
                               <span className='inline-flex items-center gap-1 border border-[#075BE8]/30 bg-[#075BE8]/10 px-2 py-0.5 font-mono text-[10px] font-semibold tracking-[0.06em] text-[#075BE8] uppercase'>
-                                <AwardIcon className='h-3 w-3 shrink-0' />
+                                {item.badge.toLowerCase().includes('hp') ? (
+                                  <SmartphoneIcon className='h-3 w-3 shrink-0' />
+                                ) : (
+                                  <AwardIcon className='h-3 w-3 shrink-0' />
+                                )}
                                 {item.badge}
                               </span>
                             ) : null}
@@ -598,7 +603,11 @@ export function ExperienceSection() {
                     </span>
                     {selectedItem.badge ? (
                       <span className='inline-flex items-center gap-1 border border-[#075BE8]/30 bg-[#075BE8]/10 px-2 py-0.5 font-mono text-[10px] font-semibold tracking-[0.06em] text-[#075BE8] uppercase'>
-                        <AwardIcon className='h-3 w-3 shrink-0' />
+                        {selectedItem.badge.toLowerCase().includes('hp') ? (
+                          <SmartphoneIcon className='h-3 w-3 shrink-0' />
+                        ) : (
+                          <AwardIcon className='h-3 w-3 shrink-0' />
+                        )}
                         {selectedItem.badge}
                       </span>
                     ) : null}

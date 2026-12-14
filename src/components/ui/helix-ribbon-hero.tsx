@@ -73,12 +73,12 @@ const DEFAULT_CARDS: HelixProject[] = [
   {
     src: "/projects/exp-buatsisayang.webp",
     title: "Birthday Scrapbook",
-    stack: "HTML5 · CSS3 · Vanilla JS",
-    synopsis: "Website scrapbook ulang tahun mobile-first dengan tekstur kertas berlapis, stiker animasi, piringan vinyl interaktif, kartu lirik, dan pemutar video polaroid.",
+    stack: "Khusus HP · HTML5 · CSS3 · JS",
+    synopsis: "Website scrapbook ulang tahun khusus tampilan mobile (usahakan buka lewat HP) dengan tekstur kertas, stiker animasi, piringan vinyl interaktif, dan polaroid.",
     href: "https://hbdsayanggkuuu-arlo.vercel.app/",
     stats: [
+      { value: "Khusus HP", label: "Buka di HP" },
       { value: "Vanilla", label: "No Build" },
-      { value: "Mobile", label: "First" },
       { value: "Audio", label: "Vinyl UI" },
       { value: "Live", label: "Vercel", restOnly: true },
     ],
@@ -234,7 +234,7 @@ const CSS = [
   ".hrh-card-img{position:relative;overflow:visible;border-radius:22px}",
   ".hrh-card-img img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}",
   ".hrh-cap{display:flex;justify-content:space-between;gap:8px;padding-top:10px;font-size:12px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;line-height:1}",
-  "@media (max-width:719px){.hrh-cap{padding-top:7px;font-size:10px;gap:6px}.hrh-cap span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}",
+  "@media (max-width:719px){.hrh-root{height:calc(var(--hrh-h, 100svh) * 3.4) !important}.hrh-cap{padding-top:7px;font-size:10px;gap:6px}.hrh-cap span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}",
 ].join("\n")
 
 const px = (v: number) => v.toFixed(2) + "px"
@@ -313,9 +313,9 @@ export default function HelixRibbonHero({
       const g = Math.max(16, Math.min(32, W * 0.022))
       L.g = g
 
-      // helix
-      const U = Math.max(Math.min(W, H * 1.6), H * 0.62)
-      L.cw = U * 0.4
+      // helix — keep desktop exact, scale up generously on mobile portrait so there is no tiny helix or empty gap
+      const U = mobile ? Math.max(W * 1.58, H * 0.86) : Math.max(Math.min(W, H * 1.6), H * 0.62)
+      L.cw = U * (mobile ? 0.44 : 0.4)
       L.ch = L.cw / 1.5
       L.dTheta = (Math.PI * 2) / HELIX.perTurn
       L.R = L.cw / L.dTheta
@@ -388,22 +388,29 @@ export default function HelixRibbonHero({
       if (!W) return
       const calm = reduced
 
+      const mobile = W < 720
+
       // helix
-      const hx = helix(p)
+      const hx = mobile
+        ? (() => {
+            const t = seg(p, 0.0, 0.5)
+            return { rise: easeSine(t) * 0.35 + t * 0.65, spin: -0.85 * Math.PI + t * 2.1 * Math.PI, t }
+          })()
+        : helix(p)
       if (calm || hx.t >= 1) {
         group.style.visibility = "hidden"
       } else {
         group.style.visibility = "visible"
         const span = (L.pitch * ((n - 1) * L.dTheta)) / (Math.PI * 2)
-        const reach = H / 2 + span / 2 + L.ch * 1.6
-        const startRise = Math.max(L.ch * 0.6, span / 2 - H / 2 + L.ch * 1.3)
+        const reach = H / 2 + span / 2 + L.ch * (mobile ? 0.95 : 1.6)
+        const startRise = Math.max(L.ch * 0.6, span / 2 - H / 2 + L.ch * (mobile ? 0.85 : 1.3))
         const rise = startRise + (-reach - startRise) * hx.rise
         const phi = hx.spin
         const screwY = -(L.pitch * phi) / (Math.PI * 2)
         const centre = -(span / 2) + screwY
         group.style.transform =
           "translate3d(" +
-          px(-W * 0.04) +
+          px(mobile ? 0 : -W * 0.04) +
           "," +
           px(rise - centre) +
           "," +
@@ -429,15 +436,19 @@ export default function HelixRibbonHero({
       }
 
       // grid
-      const scrollY = gridScroll(p)
+      const scrollY = mobile ? easeInOut(seg(p, 0.56, 0.94)) : gridScroll(p)
       const avail = H - L.top - L.g
-      const landY = H * 0.4
+      const landY = mobile ? L.top + 14 : H * 0.4
       const endY = L.gridH <= avail ? L.top + (avail - L.gridH) / 2 : H - L.g - L.gridH
       const baseY = landY + (endY - landY) * scrollY
       for (let i = 0; i < cards.length; i++) {
         const el = cards[i]
         const slot = L.slot[i]
-        const t = calm ? seg(p, PHASE.calmIn[0], PHASE.calmIn[1]) : gridCard(p, i)
+        const t = calm
+          ? seg(p, PHASE.calmIn[0], PHASE.calmIn[1])
+          : mobile
+            ? easeOut(seg(p, 0.34 + i * 0.024, 0.48 + i * 0.024))
+            : gridCard(p, i)
         if (t <= 0) {
           el.style.opacity = "0"
           continue
@@ -505,7 +516,8 @@ export default function HelixRibbonHero({
       } else goal = target()
       if (reduced) cur = goal
       else {
-        const k = 1 - Math.exp(-dt / (auto ? 40 : 110))
+        const tau = auto ? 40 : L.W < 720 ? 50 : 110
+        const k = 1 - Math.exp(-dt / tau)
         cur += (goal - cur) * k
         if (Math.abs(goal - cur) < 0.00005) cur = goal
       }
@@ -555,6 +567,7 @@ export default function HelixRibbonHero({
       className={"hrh-root" + (className ? " " + className : "")}
       style={{
         height: "calc(" + height + " * " + (screens + 1) + ")",
+        ["--hrh-h" as string]: height,
         ["--hrh-bg" as string]: background,
         ["--hrh-fg" as string]: foreground,
       }}

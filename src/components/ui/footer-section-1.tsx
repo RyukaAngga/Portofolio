@@ -52,7 +52,7 @@ export default function Footer1({ signatureKey = 0 }: { signatureKey?: number })
           href="#top"
           aria-label="Fachri Angga"
           variants={itemVariants}
-          className="inline-flex max-w-full items-center justify-center overflow-visible"
+          className="inline-flex h-12 min-h-12 max-w-full items-center justify-center overflow-visible"
         >
           <Signature
             key={signatureKey}

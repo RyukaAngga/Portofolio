@@ -79,7 +79,7 @@ export const CERTIFICATES: CertificateEntry[] = [
   },
   {
     id: 'cert-4',
-    title: 'Axioo Smart Solution 2025',
+    title: 'Juara 2 · Axioo Smart Solution Challenge 2025',
     issuer: 'PT Tera Data Indonusa Tbk · Axioo Class Program, 2025',
     imgSrc: '/sertifikat/previews/cert-axioo-smart-solution.webp',
     href: '/sertifikat/fachri-angga-pratama-certificate-05-07-2026-07-07-32.pdf',
@@ -228,15 +228,16 @@ export const PROJECT_EXPERIENCES: ExperienceEntry[] = [
   {
     id: 'pribadi-buatsisayang',
     category: 'Projek Pribadi',
+    badge: 'Usahakan Buka Lewat HP',
     title: 'Birthday Scrapbook',
-    subtitle: 'Website scrapbook ulang tahun mobile-first dengan tekstur kertas, vinyl interaktif, dan pemutar polaroid.',
+    subtitle: 'Website scrapbook ulang tahun khusus tampilan mobile (usahakan buka lewat HP) dengan tekstur kertas, vinyl interaktif, dan polaroid.',
     overview:
-      'Birthday Scrapbook adalah web interaktif bergaya buku tempel kertas asli yang dibangun murni dengan HTML5, CSS3, dan Vanilla JavaScript tanpa framework. Dirancang mobile-first dengan tekstur kertas berlapis, tepi robekan, stiker animasi, serta halaman kejutan.',
+      'Birthday Scrapbook adalah web interaktif bergaya buku tempel kertas asli yang dibangun murni dengan HTML5, CSS3, dan Vanilla JavaScript tanpa framework. Website ini dirancang khusus untuk tampilan mobile (HP) agar tata letak, stiker, dan animasinya tampil maksimal. Tetap dapat dibuka di desktop, namun usahakan membukanya lewat HP.',
     highlights: [
+      'Dirancang khusus untuk layar mobile (tetap bisa dibuka di desktop, namun usahakan buka lewat HP)',
       'Hero berlatar kertas merah dengan animasi bunga, kliping koran, dan amplop interaktif',
       'Bagian musik bertekstur gingham dengan filmstrip kenangan, piringan vinyl interaktif, dan kartu lirik',
       'Kalender Desember 2026 bertanda spesial serta pemutar video berbingkai polaroid',
-      'Tanpa build step, ringan, mendukung prefers-reduced-motion, dan ter-deploy di Vercel',
     ],
     stack: ['HTML5', 'CSS3', 'Vanilla JavaScript', 'Vercel'],
     imgSrc: '/projects/exp-buatsisayang.webp',

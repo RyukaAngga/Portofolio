@@ -11,18 +11,18 @@ const Footer1 = lazy(() => import('@/components/ui/footer-section-1'))
 
 const PORTFOLIO_DATA: EliasProps = {
   brand: { name: 'Fachri Angga', href: '#top' },
-  navStatus: { label: 'Tersedia', detail: 'Full Stack' },
+  navStatus: { label: 'Available', detail: 'Full Stack' },
   navLinks: {
     left: [
-      { label: 'Beranda', href: '#top', active: true },
-      { label: 'Projek', href: '#projects' },
+      { label: 'Home', href: '#top', active: true },
+      { label: 'Projects', href: '#projects' },
     ],
     right: [
-      { label: 'Keahlian', href: '#skills' },
-      { label: 'Pengalaman', href: '#experience' },
+      { label: 'Skills', href: '#skills' },
+      { label: 'Experience', href: '#experience' },
     ],
   },
-  navCta: { label: 'Kontak', href: 'mailto:afachri717@gmail.com' },
+  navCta: { label: 'Contact', href: 'mailto:afachri717@gmail.com' },
   name: { first: 'Fachri', last: 'Angga' },
   intro: {
     roles: ['Full Stack Developer', 'UI Engineer', 'System Architect'],
