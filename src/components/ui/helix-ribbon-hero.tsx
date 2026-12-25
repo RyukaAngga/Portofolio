@@ -52,7 +52,7 @@ export interface HelixRibbonHeroProps {
 
 const FONT_HREF = "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&display=swap"
 
-/** 12 items on the 3D helix ribbon ("buletan"): WhisperCart & KOMUNITAS AI swapped, Birthday Scrapbook & Hand Tracking swapped, plus real BUFLY & Avenoir images. */
+/** 12 items on the 3D helix ribbon ("buletan"): EHS next to Birthday Scrapbook, KasKita next to Avenoir Kitchen, Avenoir 2nd-to-last, and BUFLY at the very bottom/last. */
 const DEFAULT_PROJECTS: HelixProject[] = [
   { src: "/projects/gif/komunitasai.gif", title: "KOMUNITAS AI" },
   { src: "/projects/exp-handtracking.webp", title: "Hand Tracking Trend" },
@@ -60,12 +60,12 @@ const DEFAULT_PROJECTS: HelixProject[] = [
   { src: "/projects/gif/whispercart.gif", title: "WhisperCart" },
   { src: "/projects/gif/teralio.gif", title: "TERALIO" },
   { src: "/projects/exp-buatsisayang.webp", title: "Birthday Scrapbook" },
-  { src: "/projects/exp-bufly.webp", title: "BUFLY Perpustakaan" },
-  { src: "/projects/exp-avenoir.webp", title: "Avenoir Kitchen" },
   { src: "/projects/exp-ehs.webp", title: "Emergency Hotline" },
   { src: "/projects/exp-items-inventory.svg", title: "Inventory Management" },
   { src: "/projects/exp-sarpras-dea.svg", title: "Sarpras Purple Portal" },
-  { src: "/projects/exp-perpus-siti.svg", title: "Perpus Purple Portal" },
+  { src: "/projects/exp-kaskita.webp", title: "KasKita" },
+  { src: "/projects/exp-avenoir.webp", title: "Avenoir Kitchen" },
+  { src: "/projects/exp-bufly.webp", title: "BUFLY Perpustakaan" },
 ]
 
 /** 6 closing cards in Section 2: Birthday Scrapbook top-left, WhisperCart top-center, Avenoir Kitchen & BUFLY Perpustakaan included. */
@@ -120,20 +120,19 @@ const DEFAULT_CARDS: HelixProject[] = [
     ],
   },
   {
-    src: "/projects/exp-avenoir.webp",
-    title: "Avenoir Kitchen",
-    stack: "Laravel 12 · MySQL · QR Order",
-    synopsis: "Sistem pemesanan restoran mandiri via QR Code per meja dengan Kitchen Display System real-time, dual-payment (Tunai & QRIS), dan verifikasi kasir anti-fraud.",
-    href: "https://web-production-f8d4b.up.railway.app/",
+    src: "/projects/exp-kaskita.webp",
+    title: "KasKita",
+    stack: "Android APK · Offline AI · TypeScript",
+    synopsis: "Aplikasi Android offline pengelolaan keuangan pribadi untuk mencatat arus kas 4 pos, menjaga margin tabungan di atas 60%, dan menghitung target Rp 100 juta pertama.",
+    href: "https://kaskitadownload.netlify.app/",
     stats: [
-      { value: "Laravel", label: "12 MVC" },
-      { value: "QR Code", label: "Self-Order" },
-      { value: "KDS", label: "Realtime" },
-      { value: "QRIS", label: "Payment", restOnly: true },
+      { value: "Android", label: "Offline APK" },
+      { value: "AI Chat", label: "Catat Kilat" },
+      { value: "100 Jt", label: "Target" },
+      { value: "Finance", label: "App", restOnly: true },
     ],
     scenes: [
-      { src: "/projects/exp-avenoir.webp", alt: "Avenoir Kitchen hero" },
-      { src: "/projects/exp-avenoir-mid.webp", alt: "Avenoir Kitchen menu & ordering flow" },
+      { src: "/projects/exp-kaskita.webp", alt: "KasKita Android Financial App" },
     ],
   },
   {

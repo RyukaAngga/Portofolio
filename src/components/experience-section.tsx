@@ -7,14 +7,17 @@ import {
   CheckIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
+  DownloadIcon,
   ExternalLinkIcon,
   FileTextIcon,
+  RotateCwIcon,
   SmartphoneIcon,
   XIcon,
 } from 'lucide-react'
 import GlassFolder from '@/components/ui/glass-folder-cards'
 import type { FolderFile } from '@/components/ui/glass-folder-cards'
 import InkReveal from '@/components/ui/ink-reveal'
+import PerspectiveFlipCard from '@/components/ui/card-14'
 import {
   ALL_EXPERIENCES,
   CERTIFICATES,
@@ -102,6 +105,7 @@ export function ExperienceSection() {
   const [page, setPage] = useState(1)
   const [hoveredItem, setHoveredItem] = useState<ExperienceEntry | null>(null)
   const [selectedItem, setSelectedItem] = useState<ExperienceEntry | null>(null)
+  const [flippedCertId, setFlippedCertId] = useState<string | null>(null)
 
   const mouseX = useMotionValue(0)
   const mouseY = useMotionValue(0)
@@ -358,37 +362,107 @@ export function ExperienceSection() {
 
                 <ul className='grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7'>
                   {paginatedCerts.map((cert) => (
-                    <li key={cert.id}>
-                      <a
-                        href={cert.href}
-                        target='_blank'
-                        rel='noopener noreferrer'
-                        className='group block rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#075BE8] focus-visible:ring-offset-4 focus-visible:ring-offset-[#f6f4f0]'
-                      >
-                        <InkReveal
-                          src={cert.imgSrc}
-                          alt={cert.title}
-                          trigger='hover'
-                          origin='pointer'
-                          ease='ink'
-                          duration={1200}
-                          rest={0.22}
-                          feather={0.14}
-                          grain={0.25}
-                          noiseScale={5}
-                          inkColor='#1b1613'
-                          aspectRatio='10 / 7'
-                          dprCap={1.5}
-                          className='rounded-lg border border-[#171412]/10 bg-[#f6f4f0]'
-                        />
-                        <div className='mt-3 flex items-start justify-between gap-2'>
-                          <p className='font-serif text-lg leading-snug text-[#171412] transition-colors group-hover:text-[#075BE8]'>
-                            {cert.title}
-                          </p>
-                          <ArrowUpRightIcon className='mt-1 h-4 w-4 shrink-0 text-[#77716e] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#075BE8]' />
+                    <li key={cert.id} className='relative'>
+                      {cert.backImgSrc ? (
+                        <div className='group'>
+                          <div className='relative aspect-[10/7] w-full'>
+                            <a
+                              href={cert.href}
+                              target='_blank'
+                              rel='noopener noreferrer'
+                              aria-label={`${cert.title} (buka PDF 2 halaman)`}
+                              className='block size-full rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#075BE8] focus-visible:ring-offset-4 focus-visible:ring-offset-[#f6f4f0]'
+                            >
+                              <PerspectiveFlipCard
+                                h='h-full'
+                                w='w-full'
+                                flipped={flippedCertId === cert.id}
+                                front={
+                                  <div className='relative size-full overflow-hidden rounded-lg'>
+                                    <img
+                                      src={cert.imgSrc}
+                                      alt={cert.title}
+                                      loading='lazy'
+                                      className='size-full object-cover'
+                                    />
+                                    <span className='pointer-events-none absolute bottom-2.5 left-2.5 inline-flex items-center gap-1 rounded-full border border-[#171412]/15 bg-[#f6f4f0]/90 px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wider text-[#171412] uppercase backdrop-blur-xs'>
+                                      <RotateCwIcon className='h-3 w-3 text-[#075BE8]' />
+                                      <span>3D Flip · Depan</span>
+                                    </span>
+                                  </div>
+                                }
+                                back={
+                                  <div className='relative size-full overflow-hidden rounded-lg'>
+                                    <img
+                                      src={cert.backImgSrc}
+                                      alt={`${cert.title} — Nilai Kompetensi`}
+                                      loading='lazy'
+                                      className='size-full object-cover'
+                                    />
+                                    <span className='pointer-events-none absolute bottom-2.5 left-2.5 inline-flex items-center gap-1 rounded-full border border-[#075BE8]/40 bg-[#171412]/90 px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wider text-[#f6f4f0] uppercase backdrop-blur-xs'>
+                                      <span>Nilai Ujikom · 94</span>
+                                    </span>
+                                  </div>
+                                }
+                              />
+                            </a>
+                            <button
+                              type='button'
+                              onClick={() =>
+                                setFlippedCertId((prev) => (prev === cert.id ? null : cert.id))
+                              }
+                              aria-label='Putar kartu sertifikat'
+                              className='absolute top-2.5 right-2.5 z-10 inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-[#171412]/20 bg-[#f6f4f0]/90 text-[#171412] shadow-sm backdrop-blur-xs transition-colors hover:border-[#075BE8] hover:bg-[#075BE8] hover:text-[#f6f4f0] lg:hidden'
+                            >
+                              <RotateCwIcon className='h-3.5 w-3.5' />
+                            </button>
+                          </div>
+
+                          <a
+                            href={cert.href}
+                            target='_blank'
+                            rel='noopener noreferrer'
+                            className='mt-3 flex items-start justify-between gap-2'
+                          >
+                            <p className='font-serif text-lg leading-snug text-[#171412] transition-colors group-hover:text-[#075BE8]'>
+                              {cert.title}
+                            </p>
+                            <ArrowUpRightIcon className='mt-1 h-4 w-4 shrink-0 text-[#77716e] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#075BE8]' />
+                          </a>
+                          <p className='mt-0.5 text-xs text-[#77716e]'>{cert.issuer}</p>
                         </div>
-                        <p className='mt-0.5 text-xs text-[#77716e]'>{cert.issuer}</p>
-                      </a>
+                      ) : (
+                        <a
+                          href={cert.href}
+                          target='_blank'
+                          rel='noopener noreferrer'
+                          className='group block rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#075BE8] focus-visible:ring-offset-4 focus-visible:ring-offset-[#f6f4f0]'
+                        >
+                          <InkReveal
+                            src={cert.imgSrc}
+                            alt={cert.title}
+                            trigger='hover'
+                            origin='pointer'
+                            ease='ink'
+                            duration={1200}
+                            rest={0.22}
+                            feather={0.14}
+                            grain={0.25}
+                            noiseScale={5}
+                            inkColor='#1b1613'
+                            aspectRatio='10 / 7'
+                            dprCap={1.5}
+                            className='rounded-lg border border-[#171412]/10 bg-[#f6f4f0]'
+                          />
+                          <div className='mt-3 flex items-start justify-between gap-2'>
+                            <p className='font-serif text-lg leading-snug text-[#171412] transition-colors group-hover:text-[#075BE8]'>
+                              {cert.title}
+                            </p>
+                            <ArrowUpRightIcon className='mt-1 h-4 w-4 shrink-0 text-[#77716e] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#075BE8]' />
+                          </div>
+                          <p className='mt-0.5 text-xs text-[#77716e]'>{cert.issuer}</p>
+                        </a>
+                      )}
                     </li>
                   ))}
                 </ul>
@@ -545,13 +619,31 @@ export function ExperienceSection() {
                         transition={{ duration: 0.16 }}
                         className='pointer-events-none absolute top-0 left-0 z-30 hidden w-72 overflow-hidden rounded-xl border border-[#171412]/20 bg-[#171412] p-1.5 shadow-2xl md:block'
                       >
-                        <img
-                          src={hoveredItem.imgSrc}
-                          alt={hoveredItem.title}
-                          width={720}
-                          height={480}
-                          className='aspect-[3/2] w-full rounded-lg object-cover'
-                        />
+                        {hoveredItem.videoSrc ? (
+                          <div className='relative flex aspect-[3/2] w-full items-center justify-center overflow-hidden rounded-lg bg-[#0d0f14]'>
+                            <video
+                              src={hoveredItem.videoSrc}
+                              poster={hoveredItem.imgSrc}
+                              autoPlay
+                              loop
+                              muted
+                              playsInline
+                              preload='metadata'
+                              className='h-full w-auto max-w-full rounded-md object-contain shadow-lg'
+                            />
+                            <span className='absolute right-2 bottom-2 rounded bg-[#075BE8] px-1.5 py-0.5 font-mono text-[9px] font-semibold tracking-wider text-[#f6f4f0] uppercase'>
+                              Portrait Demo
+                            </span>
+                          </div>
+                        ) : (
+                          <img
+                            src={hoveredItem.imgSrc}
+                            alt={hoveredItem.title}
+                            width={720}
+                            height={480}
+                            className='aspect-[3/2] w-full rounded-lg object-cover'
+                          />
+                        )}
                       </m.div>
                     )}
                   </AnimatePresence>
@@ -622,9 +714,26 @@ export function ExperienceSection() {
                   </button>
                 </div>
 
-                {/* Preview Image / GIF / Scrollable Full-Page Preview */}
+                {/* Preview Video Portrait / Image / GIF / Scrollable Full-Page Preview */}
                 <div className='relative border-b border-[#171412]/10 bg-[#171412]'>
-                  {selectedItem.fullImgSrc ? (
+                  {selectedItem.videoSrc ? (
+                    <div className='relative flex aspect-[16/9] w-full items-center justify-center overflow-hidden bg-gradient-to-br from-[#0e1118] via-[#171412] to-[#0a1529] px-4 py-4'>
+                      <video
+                        src={selectedItem.videoSrc}
+                        poster={selectedItem.imgSrc}
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
+                        controls
+                        className='h-full w-auto max-w-full rounded-xl border border-[#f6f4f0]/20 object-contain shadow-2xl'
+                      />
+                      <span className='pointer-events-none absolute top-3 left-3 inline-flex items-center gap-1.5 border border-[#f6f4f0]/15 bg-[#171412]/80 px-2.5 py-1 font-mono text-[10px] font-semibold tracking-[0.12em] text-[#f6f4f0] uppercase backdrop-blur-xs'>
+                        <SmartphoneIcon className='h-3 w-3 text-[#075BE8]' />
+                        <span>Mobile Portrait App</span>
+                      </span>
+                    </div>
+                  ) : selectedItem.fullImgSrc ? (
                     <>
                       <div
                         data-lenis-prevent=''
@@ -708,8 +817,12 @@ export function ExperienceSection() {
                         rel='noopener noreferrer'
                         className='inline-flex items-center gap-2 border border-[#075BE8] bg-[#075BE8] px-4 py-2.5 text-xs font-semibold tracking-[0.1em] text-[#f6f4f0] uppercase transition-colors hover:border-[#171412] hover:bg-[#171412]'
                       >
-                        <ExternalLinkIcon className='h-3.5 w-3.5' />
-                        <span>Live Demo</span>
+                        {selectedItem.liveLabel?.toLowerCase().includes('download') ? (
+                          <DownloadIcon className='h-3.5 w-3.5' />
+                        ) : (
+                          <ExternalLinkIcon className='h-3.5 w-3.5' />
+                        )}
+                        <span>{selectedItem.liveLabel ?? 'Live Demo'}</span>
                       </a>
                     )}
                     {selectedItem.githubUrl && (

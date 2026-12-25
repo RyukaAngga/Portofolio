@@ -19,8 +19,10 @@ export interface ExperienceEntry {
   badge?: string
   imgSrc: string
   fullImgSrc?: string
+  videoSrc?: string
   githubUrl?: string
   liveUrl?: string
+  liveLabel?: string
   reportUrl?: string
   documentUrl?: string
   year: string
@@ -31,6 +33,7 @@ export interface CertificateEntry {
   title: string
   issuer: string
   imgSrc: string
+  backImgSrc?: string
   href: string
   year: string
 }
@@ -95,11 +98,52 @@ export const CERTIFICATES: CertificateEntry[] = [
   },
   {
     id: 'cert-6',
+    title: 'Pelatihan Digital Marketing',
+    issuer: 'SMK MARHAS Margahayu, 2025',
+    imgSrc: '/sertifikat/previews/cert-digital-marketing.webp',
+    href: '/sertifikat/cert-digital-marketing.pdf',
+    year: '2025',
+  },
+  {
+    id: 'cert-7',
+    title: 'Juara 5 · HIMTEC 2026 (TERALIO)',
+    issuer: 'HIMATIF Universitas Teknologi Bandung, 2026',
+    imgSrc: '/sertifikat/previews/cert-himtec-utb.webp',
+    href: '/sertifikat/Sertifikat%20Himtec%20an%20Fachri%20Angga%20Pratama%20(juara%205).pdf',
+    year: '2026',
+  },
+  {
+    id: 'cert-8',
+    title: 'Telkom KIDI · Internet of Things (IoT)',
+    issuer: 'PT Telkom Indonesia & Educourse.id, 2026',
+    imgSrc: '/sertifikat/previews/cert-kidi-iot.webp',
+    href: '/sertifikat/cert-kidi-iot.pdf',
+    year: '2026',
+  },
+  {
+    id: 'cert-9',
+    title: 'Sertifikat Uji Kompetensi Keahlian Level 1',
+    issuer: 'SMK MARHAS Margahayu · Nilai Ujikom 94, 2025',
+    imgSrc: '/sertifikat/previews/cert-ujikom-level1-front.webp',
+    backImgSrc: '/sertifikat/previews/cert-ujikom-level1-back.webp',
+    href: '/sertifikat/cert-ujikom-level1.pdf',
+    year: '2025',
+  },
+  {
+    id: 'cert-10',
     title: 'From Zero to Ready: Persiapan TKA 2026',
     issuer: 'PT Simbus Generasi Unggul, 2026',
     imgSrc: '/sertifikat/previews/cert-simbus-tka.webp',
     href: '/sertifikat/Fachri%20Angga%20Pratama.pdf',
     year: '2026',
+  },
+  {
+    id: 'cert-11',
+    title: 'Kunjungan Industri Telkom Indonesia',
+    issuer: 'PT Telkom Indonesia Witel Bandung, 2025',
+    imgSrc: '/sertifikat/previews/cert-kunjungan-telkom.webp',
+    href: '/sertifikat/cert-kunjungan-telkom.pdf',
+    year: '2025',
   },
 ]
 
@@ -188,6 +232,28 @@ export const PROJECT_EXPERIENCES: ExperienceEntry[] = [
   },
 
   // ======================== PROJEK PRIBADI ========================
+  {
+    id: 'pribadi-kaskita',
+    category: 'Projek Pribadi',
+    badge: 'Android App · Offline AI',
+    title: 'KasKita — Menuju 100 Juta Pertama',
+    subtitle: 'Aplikasi Android pengelolaan keuangan pribadi untuk mencatat arus kas, menjaga margin tabungan, dan menghitung target Rp 100 juta pertama.',
+    overview:
+      'KasKita adalah aplikasi mobile Android khusus untuk mengambil kendali penuh atas pemasukan dan pengeluaran harian secara offline langsung di HP, tanpa login, tanpa form data sensitif, dan bebas biaya langganan. Dilengkapi Asisten AI untuk konsultasi keuangan maupun pencatatan kalimat cepat (Catat Kilat AI), serta menghitung estimasi waktu tembus Rp 100.000.000 dari angka nyata.',
+    highlights: [
+      'Pembagian 4 pos arus kas: Pemasukan, Pengeluaran Wajib, Dividen, dan Laba/Kas Ditahan dengan indikator Margin Keuangan (Sehat, Waspada, Kritis)',
+      'Kalkulator 100 Juta (3 skenario kurva), kalkulator Boleh Beli Nggak?, Lunasi Utang, Rapor Keuangan (skor 0-100 & 6 tipe masalah uang), dan Cek Portfolio',
+      'Asisten AI KasKita & Catat Kilat AI saat online, plus analisis lokal otomatis saat offline + Tabel Kas Januari-Desember',
+      'Ekspor dan cadangan data penuh ke CSV (Excel/Spreadsheet) maupun JSON langsung dari perangkat Android',
+    ],
+    stack: ['TypeScript', 'React', 'Android APK', 'Offline-First', 'AI Assistant', 'CSV / JSON Export'],
+    imgSrc: '/projects/exp-kaskita.webp',
+    videoSrc: '/projects/kaskitamotionframe.mp4',
+    githubUrl: 'https://github.com/RyukaAngga/KasKita',
+    liveUrl: 'https://kaskitadownload.netlify.app/',
+    liveLabel: 'Download Aplikasi',
+    year: '2026',
+  },
   {
     id: 'pribadi-quantforge',
     category: 'Projek Pribadi',
